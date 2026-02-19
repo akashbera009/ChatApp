@@ -163,6 +163,9 @@ const GroupChat = () => {
 
     const renderItem = ({ item }: { item: Message }) => {
         const isMe = item.senderId === currentUser?.userId;
+        const rawTime = `${new Date(item.createdAt).toLocaleTimeString()}`
+        let formattedTime = rawTime.split(/[: ]+/);
+        let finalTime = formattedTime[0] + ':' + formattedTime[1] + ' ' + formattedTime.at(-1)?.substring(2, 5)
 
         return (
             <View
@@ -171,8 +174,13 @@ const GroupChat = () => {
                     isMe ? styles.myMessage : styles.otherMessage,
                 ]}
             >
-                <Text style={styles.user}>{item.senderName}</Text>
+                {isMe ?
+                    <Text style={styles.user}>Me</Text>
+                    :
+                    <Text style={styles.user}>{item.senderName}</Text>
+                }
                 <Text style={styles.text}>{item.text}</Text>
+                <Text style={styles.time}>{finalTime}</Text>
             </View>
         );
     };
@@ -187,12 +195,12 @@ const GroupChat = () => {
                 <View style={{ height: 50, backgroundColor: '#f4050582', justifyContent: 'center', alignItems: 'center' }}>
                     <Text style={{ fontSize: 16, color: '#ffffff' }}>Socket Not Connection </Text>
                 </View>
-                }
+            }
             {errorMessage &&
                 <View style={{ height: 50, backgroundColor: '#f4050582', justifyContent: 'center', alignItems: 'center' }}>
                     <Text style={{ fontSize: 16, color: '#ffffff' }}>{errorMessage} </Text>
                 </View>
-                }
+            }
             {!currentUser?.userId && <Text>userId not found</Text>}
             {loading ?
                 <ActivityIndicator size="large" />
@@ -238,11 +246,18 @@ const styles = StyleSheet.create({
         backgroundColor: '#E5E5EA',
         alignSelf: 'flex-start',
     },
+    time: {
+        fontSize: 11,
+        marginBottom: 3,
+        color: '#200101c0',
+        textAlign: 'right'
+    },
     user: {
+        textAlign: 'left',
         fontSize: 12,
         fontWeight: 'bold',
         marginBottom: 3,
-        color: '#200101',
+        color: '#011da6',
     },
     text: {
         color: 'black',

@@ -128,6 +128,8 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
 });
 // app open state 
 notifee.onForegroundEvent(async ({ type, detail }) => {
+    console.log('app open forreground state ' , detail ,type);
+    
     try {
         if (type === EventType.ACTION_PRESS) {
             switch (detail.pressAction.id) {
