@@ -20,9 +20,9 @@ const HomePage = ({ navigation }: { navigation: any }) => {
         { text: 'Products', image: Images.Products }
     ]
     useEffect(() => {
-        setActiveIdx(1)
+        setActiveIdx(2)
         scrollViewRef?.current?.scrollTo({
-            x: 1 * screenWidth,
+            x: 2 * screenWidth,
             animated: true
         })
     }, [])

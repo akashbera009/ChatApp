@@ -5,7 +5,7 @@ import { AppRegistry } from 'react-native';
 import App from './App';
 import { name as appName } from './app.json';
 import messaging from '@react-native-firebase/messaging';
-import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
+import notifee, { AndroidBadgeIconType, AndroidImportance, EventType } from '@notifee/react-native';
 
 import { navigate } from './src/utils/navigationRef';
 import serverLink from './src/utils/common'
@@ -29,12 +29,37 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
         title,
         body,
         android: {
-            channelId,
+            channelId, color: '#af724c',
             smallIcon: 'ic_launcher_foreground',
+            largeIcon: 'https://imgs.search.brave.com/u2tjOLnBiYESXy8qC1uF1k7phFV09UOW7uVXDTAyJE0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91eHdp/bmcuY29tL3dwLWNv/bnRlbnQvdGhlbWVz/L3V4d2luZy9kb3du/bG9hZC9icmFuZHMt/YW5kLXNvY2lhbC1t/ZWRpYS9nb29nbGUt/ZmlyZWJhc2UtaWNv/bi5zdmc',
+            badgeIconType: AndroidBadgeIconType.SMALL,  // badge 
+            importance: AndroidImportance.HIGH,// importance
             importance: AndroidImportance.HIGH,
             pressAction: {
                 id: 'default',
             },
+            actions: [
+                {
+                    title: 'mark as read',
+                    pressAction: { id: 'mark-read' }
+                },
+                {
+                    title: 'open chat',
+                    pressAction: { id: 'chats' }
+                },
+                {
+                    title: 'reply',
+                    pressAction: { id: 'reply' },
+                    // input : true
+                    input: {
+                        allowFreeFormInput: true,
+                        choices: ['yes', 'no', 'maybe'],
+                        editableChoices: true,
+                        placeholder: 'Reply to Sarah...'
+                    },
+
+                }
+            ],
         },
     });
     console.log("Notification shown in background");
