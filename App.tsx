@@ -12,6 +12,7 @@ import Chats from './src/components/chats/Chats';
 import { navigationRef } from './src/utils/navigationRef';
 import { RootStackParamList } from './src/utils/types';
 import ProductDetails from './src/components/products/DetailsPage';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 export default function App() {
 
   useEffect(() => {
@@ -29,6 +30,12 @@ export default function App() {
       // 2️⃣ Get FCM token
       const token = await messaging().getToken();
       console.log('FCM Token:', token);
+      try {
+        await AsyncStorage.setItem('FCM_TOKEN' , token)
+        console.log('saved fcm to storage');
+      } catch (error) {
+          console.warn(error)
+      }
 
       const apnsToken = await messaging().getAPNSToken();
       console.log('APNS Token:', apnsToken);
@@ -40,8 +47,6 @@ export default function App() {
     const unsubscribe = messaging().onMessage(async remoteMessage => {
       console.log('Foreground message:', remoteMessage);
 
-      // const { title: backendTiele, body: backendBody } = remoteMessage.data;
-      // console.log('backedn title ', backendTiele, 'backend body', backendBody);
       const title = remoteMessage?.data?.title as string;
       const body = remoteMessage?.data?.body as string
       displayNOtification({

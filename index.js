@@ -29,7 +29,8 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
         title,
         body,
         android: {
-            channelId, color: '#af724c',
+            channelId, 
+            color: '#af724c',
             smallIcon: 'ic_launcher_foreground',
             largeIcon: 'https://imgs.search.brave.com/u2tjOLnBiYESXy8qC1uF1k7phFV09UOW7uVXDTAyJE0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91eHdp/bmcuY29tL3dwLWNv/bnRlbnQvdGhlbWVz/L3V4d2luZy9kb3du/bG9hZC9icmFuZHMt/YW5kLXNvY2lhbC1t/ZWRpYS9nb29nbGUt/ZmlyZWJhc2UtaWNv/bi5zdmc',
             badgeIconType: AndroidBadgeIconType.SMALL,  // badge 
@@ -88,7 +89,7 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
 
                     const user = await getOrCreateUser();
 
-                    await fetch(`http://192.168.29.22:3000/message`, {
+                    await fetch(`http://10.75.18.26:3000/message`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -150,7 +151,7 @@ notifee.onForegroundEvent(async ({ type, detail }) => {
 
                         const user = await getOrCreateUser();
 
-                        await fetch(`http://192.168.29.22:3000/message`, {
+                        await fetch(`http://10.75.18.26:3000/message`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -177,7 +178,6 @@ notifee.onForegroundEvent(async ({ type, detail }) => {
                             console.log("Failed to cancel notification:", e);
                         }
                     }
-
                     break;
                 }
                 default:

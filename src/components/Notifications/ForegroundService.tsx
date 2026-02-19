@@ -77,7 +77,7 @@ export const ForegroundService = () => {
                 onPress={startForegroundNotification}
             >
                 <Text style={{ textAlign: 'center', color: '#ffffff' }}>
-                    foreground notificaiton
+                    Download SImulation
                 </Text>
             </TouchableOpacity>
 

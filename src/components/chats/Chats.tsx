@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity } from "react-native";
+import { Text, StyleSheet, TouchableOpacity } from "react-native";
 import { View } from "react-native";
 import GroupChat from "./GroupChat";
 import notifee, { AndroidImportance, TimestampTrigger, TriggerType } from '@notifee/react-native';
@@ -39,7 +39,6 @@ const Chats = ({ navigation }: { navigation: any }) => {
           {
             title: 'reply',
             pressAction: { id: 'reply' },
-            // input : true
             input: {
               allowFreeFormInput: true,
               choices: ['yes', 'no', 'maybe'],
@@ -54,13 +53,8 @@ const Chats = ({ navigation }: { navigation: any }) => {
     )
   }
   return (
-    <View style={{ flex: 1, backgroundColor: '#f2cfcf' }}>
-      <View style={{ height: 100, backgroundColor: '#016e63', flexDirection: 'row', alignItems: 'center', paddingTop: 20 }}>
-        <TouchableOpacity onPress={() => navigation.pop()}>
-          <Text style={{ fontSize: 16, marginLeft: 20, fontWeight: 900 }}>
-            🔙
-          </Text>
-        </TouchableOpacity>
+    <View style={{ flex: 1 }}>
+      <View style={{ height: 100, backgroundColor: '#016e63', flexDirection: 'row', alignItems: 'center', paddingTop: 20, paddingLeft: 10 }}>
         <Text style={{ color: '#ffffff', fontSize: 20, marginVertical: 'auto', marginLeft: 5, fontWeight: 900 }}
         >Chats
         </Text>
@@ -68,16 +62,19 @@ const Chats = ({ navigation }: { navigation: any }) => {
 
       <View style={{ flexDirection: 'row' }}>
         <TouchableOpacity onPress={() => scheduleGroupMessage(500)}
-          style={{ flex: .5, height: 44, backgroundColor: '#eaab1a', justifyContent: 'center' }}>
-          <Text style={{ color: '#ffffff', fontSize: 16, marginVertical: 'auto', marginLeft: 5, fontWeight: 900 }}
-          >quick chat notification
+          style={[{ height: 44, backgroundColor: '#eaab1a' }, styles.buttonStyle]}>
+          <Text style={{ color: '#ffffff', fontSize: 14, marginVertical: 'auto', fontWeight: 900  , textAlign : 'center'}}
+          >Quick notification
           </Text>
         </TouchableOpacity>
 
         <TouchableOpacity onPress={() => scheduleGroupMessage(3000)}
-          style={{ flex: .5, height: 45, backgroundColor: '#02c2d7', justifyContent: 'center' }}>
-          <Text style={{ color: '#ffffff', fontSize: 16, marginVertical: 'auto', marginLeft: 10, fontWeight: 900 }}
-          >Schedule a chat notificaiton
+          style={[
+            styles.buttonStyle,
+            { height: 45, backgroundColor: '#02c2d7' }
+          ]}>
+          <Text style={{ color: '#ffffff', fontSize: 14, marginVertical: 'auto', fontWeight: 900, textAlign: 'center' }}
+          >Schedule notificaiton
           </Text>
         </TouchableOpacity>
       </View>
@@ -88,3 +85,12 @@ const Chats = ({ navigation }: { navigation: any }) => {
   );
 }
 export default Chats
+
+const styles = StyleSheet.create({
+  buttonStyle: {
+    justifyContent: 'center',
+    borderRadius: 10,
+    margin: 5,
+    flex: .5,
+  }
+})

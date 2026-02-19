@@ -4,9 +4,9 @@ import { Index } from "./Notifications/Index";
 import ProductPage from "./products/ProductPage";
 import Chats from "./chats/Chats";
 import GoogleLoginButton from "./Auth";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Images from "../utils/localImage";
-import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 
 const HomePage = ({ navigation }: { navigation: any }) => {
     const screenWidth = Dimensions.get('window').width;
@@ -55,7 +55,7 @@ const HomePage = ({ navigation }: { navigation: any }) => {
             socketTimerRef.current = setTimeout(() => {
                 setSocketOpen(false)
                 socketTimerRef.current = null
-            }, 10000)
+            }, 1000)
         }
     }, [activeIdx])
 

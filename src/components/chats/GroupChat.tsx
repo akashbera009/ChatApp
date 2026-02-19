@@ -8,12 +8,12 @@ import {
     StyleSheet,
     KeyboardAvoidingView,
     Platform,
-    ActivityIndicator
+    ActivityIndicator,
+    Image
 } from 'react-native';
 import { serverLink, socketLink } from '../../utils/common';
 import { getOrCreateUser } from '../../utils/user';
-import { postRequest } from '../../utils/api';
-import { useFocusEffect } from '@react-navigation/native';
+import Images from '../../utils/localImage';
 interface Message {
     id: string;
     text: string;
@@ -23,7 +23,8 @@ interface Message {
 }
 interface user {
     userId: string,
-    userName: string | null,
+    userName: string,
+    fcmToken: string | null
 }
 
 const GroupChat = () => {
@@ -32,9 +33,11 @@ const GroupChat = () => {
 
     const [messages, setMessages] = useState<Message[]>([])
     const [input, setInput] = useState('');
+    const [isConnClose, setIsConnClose] = useState(true)
+    const [errorMessage, setErrorMessage] = useState('')
     const ws = useRef<WebSocket | null>(null);
 
-
+    // API based initial message fetch 
     const fetchMessages = useCallback(async () => {
         if (!currentUser?.userId) return
         try {
@@ -47,31 +50,14 @@ const GroupChat = () => {
             setMessages([...data.messages]);
 
             setLoading(false)
+            setErrorMessage('')
         } catch (error) {
             console.log("Error fetching messages:", error);
+            setErrorMessage('Network error')
         }
     }, [currentUser?.userId])
 
-    
-    // useFocusEffect(() => {
-    useEffect(() => {
-        const init = async () => {
-            try {
-                setLoading(true);
-                const user = await getOrCreateUser();
-                console.log('current user', user);
-                if (!user) return
-                setCurrentUser(user);
-            } catch (error) {
-                console.log("Error initializing user:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        init();
-    },[]);
-
+    // initial message load
     useEffect(() => {
         if (!currentUser?.userId) return;
 
@@ -79,10 +65,10 @@ const GroupChat = () => {
             try {
                 setLoading(true);
                 await fetchMessages();
-                console.log('fetching done');
-
+                setErrorMessage('')
             } catch (error) {
                 console.log("Error loading messages:", error);
+                setErrorMessage('Error loading message')
             } finally {
                 setLoading(false);
             }
@@ -91,19 +77,39 @@ const GroupChat = () => {
         loadMessages();
     }, [currentUser?.userId, fetchMessages]);
 
+    // user info fetch from device 
+    useEffect(() => {
+        const init = async () => {
+            try {
+                setLoading(true);
+                const user: user = await getOrCreateUser();
+                console.log('current user', user);
+                if (user?.fcmToken !== null)
+                    setCurrentUser(user);
+                setErrorMessage('')
+            } catch (error) {
+                console.log("Error initializing user:", error);
+                setErrorMessage('user fetching error')
+            } finally {
+                setLoading(false);
+            }
+        };
 
-
+        init();
+    }, []);
+    // socket connection 
     useEffect(() => {
         ws.current = new WebSocket(socketLink);
 
         ws.current.onopen = () => {
             console.log("Connected to WebSocket");
+            setIsConnClose(false)
         };
 
         ws.current.onmessage = (event) => {
             const parsed = JSON.parse(event.data);
-            console.log('parsed message ' , parsed);
-            
+            console.log('parsed message ', parsed);
+
             if (parsed.type === "receive_message") {
                 setMessages(prev => [parsed.data, ...prev]);
             }
@@ -115,14 +121,29 @@ const GroupChat = () => {
 
         ws.current.onclose = () => {
             console.log("WS disconnected");
+            setIsConnClose(true)
         };
 
         return () => {
             ws.current?.close();
+            setErrorMessage('')
         };
     }, []);
-
-
+    // handshake upon connection establishment 
+    useEffect(() => {
+        if (currentUser && ws.current?.readyState === WebSocket.OPEN) {
+            ws.current?.send(
+                JSON.stringify({
+                    type: "register",
+                    userId: currentUser?.userId,
+                    userName: currentUser?.userName,
+                    fcm_token: currentUser?.fcmToken,
+                })
+            )
+            console.log('handshake complete for fcm ', currentUser?.fcmToken);
+        }
+    }, [currentUser])
+    // socket based message send 
     const sendMessage = () => {
         if (!input.trim() || !currentUser) return;
 
@@ -162,15 +183,16 @@ const GroupChat = () => {
             style={{ flex: 1, backgroundColor: '#c9cac6' }}
             behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
-            {/* <TouchableOpacity onPress={async () => {
-                await postRequest(`${serverLink}/message`, {
-                    text: 'lppooo2',
-                    senderId: '1771411980678',
-                    senderName:'User-17714',
-                });
-            }} style={styles.sendButton}>
-                <Text style={{ color: 'white', fontWeight: 'bold' }}>Send</Text>
-            </TouchableOpacity> */}
+            {isConnClose &&
+                <View style={{ height: 50, backgroundColor: '#f4050582', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 16, color: '#ffffff' }}>Socket Not Connection </Text>
+                </View>
+                }
+            {errorMessage &&
+                <View style={{ height: 50, backgroundColor: '#f4050582', justifyContent: 'center', alignItems: 'center' }}>
+                    <Text style={{ fontSize: 16, color: '#ffffff' }}>{errorMessage} </Text>
+                </View>
+                }
             {!currentUser?.userId && <Text>userId not found</Text>}
             {loading ?
                 <ActivityIndicator size="large" />
@@ -192,7 +214,7 @@ const GroupChat = () => {
                     style={styles.input}
                 />
                 <TouchableOpacity onPress={sendMessage} style={styles.sendButton}>
-                    <Text style={{ color: 'white', fontWeight: 'bold' }}>Send</Text>
+                    <Image source={Images.send} style={{ height: 25, width: 25, tintColor: '#ffffff' }} />
                 </TouchableOpacity>
             </View>
         </KeyboardAvoidingView>
@@ -226,7 +248,7 @@ const styles = StyleSheet.create({
         color: 'black',
     },
     inputContainer: {
-        minHeight: 80,
+        minHeight: 70,
         flexDirection: 'row',
         padding: 8,
         borderTopWidth: 1,
