@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
     View,
     Text,
@@ -8,40 +8,139 @@ import {
     StyleSheet,
     KeyboardAvoidingView,
     Platform,
+    ActivityIndicator
 } from 'react-native';
-
-import notifee, { AndroidImportance, TimestampTrigger, TriggerType } from '@notifee/react-native';
-
+import { serverLink, socketLink } from '../../utils/common';
+import { getOrCreateUser } from '../../utils/user';
+import { postRequest } from '../../utils/api';
+import { useFocusEffect } from '@react-navigation/native';
 interface Message {
     id: string;
-    user: string;
     text: string;
+    senderId: string;
+    senderName: string;
+    createdAt: string;
+}
+interface user {
+    userId: string,
+    userName: string | null,
 }
 
 const GroupChat = () => {
-    const [messages, setMessages] = useState<Message[]>([
-        { id: '1', user: 'Alice', text: 'Hey everyone 👋' },
-        { id: '2', user: 'Bob', text: 'Hello! What’s up?' },
-        { id: '3', user: 'You', text: 'Just testing this group chat 😄' },
-    ]);
+    const [currentUser, setCurrentUser] = useState<user | null>(null);
+    const [loading, setLoading] = useState(false)
 
+    const [messages, setMessages] = useState<Message[]>([])
     const [input, setInput] = useState('');
+    const ws = useRef<WebSocket | null>(null);
 
-    const sendMessage = () => {
-        if (!input.trim()) return;
 
-        const newMessage: Message = {
-            id: Date.now().toString(),
-            user: 'You',
-            text: input,
+    const fetchMessages = useCallback(async () => {
+        if (!currentUser?.userId) return
+        try {
+            setLoading(true)
+            const response = await fetch(`${serverLink}/messages`);
+            const data = await response.json();
+            console.log('data', data);
+
+            // reverse because FlatList is inverted
+            setMessages([...data].reverse());
+
+            setLoading(false)
+        } catch (error) {
+            console.log("Error fetching messages:", error);
+        }
+    }, [currentUser?.userId])
+
+    
+    // useFocusEffect(() => {
+    useEffect(() => {
+        const init = async () => {
+            try {
+                setLoading(true);
+                const user = await getOrCreateUser();
+                console.log('current user', user);
+                if (!user) return
+                setCurrentUser(user);
+            } catch (error) {
+                console.log("Error initializing user:", error);
+            } finally {
+                setLoading(false);
+            }
         };
 
-        setMessages(prev => [newMessage, ...prev]);
-        setInput('');
+        init();
+    },[]);
+
+    useEffect(() => {
+        if (!currentUser?.userId) return;
+
+        const loadMessages = async () => {
+            try {
+                setLoading(true);
+                await fetchMessages();
+                console.log('fetching done');
+
+            } catch (error) {
+                console.log("Error loading messages:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        loadMessages();
+    }, [currentUser?.userId, fetchMessages]);
+
+
+
+    useEffect(() => {
+        ws.current = new WebSocket(socketLink);
+
+        ws.current.onopen = () => {
+            console.log("Connected to WebSocket");
+        };
+
+        ws.current.onmessage = (event) => {
+            const parsed = JSON.parse(event.data);
+
+            if (parsed.type === "receive_message") {
+                setMessages(prev => [parsed.data, ...prev]);
+            }
+        };
+
+        ws.current.onerror = (err) => {
+            console.log("WS error:", err);
+        };
+
+        ws.current.onclose = () => {
+            console.log("WS disconnected");
+        };
+
+        return () => {
+            ws.current?.close();
+        };
+    }, []);
+
+
+    const sendMessage = () => {
+        if (!input.trim() || !currentUser) return;
+
+        if (ws.current?.readyState === WebSocket.OPEN) {
+            ws.current.send(
+                JSON.stringify({
+                    type: "send_message",
+                    text: input,
+                    senderId: currentUser.userId,
+                    senderName: currentUser.userName,
+                })
+            );
+        }
+        setInput('')
     };
 
+
     const renderItem = ({ item }: { item: Message }) => {
-        const isMe = item.user === 'You';
+        const isMe = item.senderId === currentUser?.userId;
 
         return (
             <View
@@ -50,63 +149,39 @@ const GroupChat = () => {
                     isMe ? styles.myMessage : styles.otherMessage,
                 ]}
             >
-                <Text style={styles.user}>{item.user}</Text>
+                <Text style={styles.user}>{item.senderName}</Text>
                 <Text style={styles.text}>{item.text}</Text>
             </View>
         );
     };
-    const scheduleGroupMessage = async () => {
-        const punchTime = Date.now()
-        const trigger: TimestampTrigger = {
-            type: TriggerType.TIMESTAMP,
-            timestamp: punchTime + 3000,
-        };
 
-        const channelId = await notifee.createChannel({
-            id: 'chats',
-            name: 'Chats Channel',
-            importance: AndroidImportance.HIGH
-        });
-        await notifee.createTriggerNotification({
-            title: 'Scheduled Notification',
-            body: `Scheduled at ${new Date(punchTime).toLocaleString()}`,
-            android: {
-                channelId,
-                pressAction: { id: 'default' },
-                importance: AndroidImportance.HIGH,
-                actions: [
-                    {
-                        title: 'mark as read',
-                        pressAction: { id: 'mark-read' }
-                    },
-                    {
-                        title: 'Reply',
-                        pressAction: { id: 'reply' }
-                    }
-                ]
-            },
-        }, trigger
-        )
-    }
 
     return (
         <KeyboardAvoidingView
-            style={{ flex: 1 }}
+            style={{ flex: 1, backgroundColor: '#c9cac6' }}
             behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         >
-            <TouchableOpacity onPress={scheduleGroupMessage}>
-                <Text style={{ color: '#ffffff', fontSize: 16, marginVertical: 'auto', marginLeft: 40, fontWeight: 900 }}
-                >Schedule a group message
-                </Text>
-            </TouchableOpacity>
-
-            <FlatList
-                inverted
-                data={messages}
-                keyExtractor={(item) => item.id}
-                renderItem={renderItem}
-                contentContainerStyle={{ padding: 10 }}
-            />
+            {/* <TouchableOpacity onPress={async () => {
+                await postRequest(`${serverLink}/message`, {
+                    text: 'lppooo2',
+                    senderId: '1771411980678',
+                    senderName:'User-17714',
+                });
+            }} style={styles.sendButton}>
+                <Text style={{ color: 'white', fontWeight: 'bold' }}>Send</Text>
+            </TouchableOpacity> */}
+            {!currentUser?.userId && <Text>userId not found</Text>}
+            {loading ?
+                <ActivityIndicator size="large" />
+                :
+                <FlatList
+                    inverted
+                    data={messages}
+                    keyExtractor={(item) => item.id}
+                    renderItem={renderItem}
+                    contentContainerStyle={{ padding: 10 }}
+                />
+            }
 
             <View style={styles.inputContainer}>
                 <TextInput
@@ -133,7 +208,7 @@ const styles = StyleSheet.create({
         maxWidth: '80%',
     },
     myMessage: {
-        backgroundColor: '#59a8fc',
+        backgroundColor: '#c3f0b3',
         alignSelf: 'flex-end',
     },
     otherMessage: {
@@ -164,7 +239,7 @@ const styles = StyleSheet.create({
     },
     sendButton: {
         marginLeft: 8,
-        backgroundColor: '#007AFF',
+        backgroundColor: '#029760',
         paddingHorizontal: 16,
         justifyContent: 'center',
         borderRadius: 8,

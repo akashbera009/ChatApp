@@ -1,43 +1,129 @@
-import {  ScrollView, Text, TouchableOpacity } from "react-native";
+import { ActivityIndicator, Dimensions, Image, ScrollView, Text, TouchableOpacity } from "react-native";
 import { View } from "react-native";
 import { Index } from "./Notifications/Index";
+import ProductPage from "./products/ProductPage";
+import Chats from "./chats/Chats";
+import GoogleLoginButton from "./Auth";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import Images from "../utils/localImage";
+import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withTiming } from "react-native-reanimated";
 
 const HomePage = ({ navigation }: { navigation: any }) => {
+    const screenWidth = Dimensions.get('window').width;
+    const [activeIdx, setActiveIdx] = useState(1)
+    const scrollViewRef = useRef<ScrollView | null>(null)
+
+    const pages = [
+        { text: 'Login', image: Images.login },
+        { text: 'Notificaiton', image: Images.Notification },
+        { text: 'Chats', image: Images.chat },
+        { text: 'Products', image: Images.Products }
+    ]
+    useEffect(() => {
+        setActiveIdx(1)
+        scrollViewRef?.current?.scrollTo({
+            x: 1 * screenWidth,
+            animated: true
+        })
+    }, [])
+
+    const position = useSharedValue(0);
+
+    useEffect(() => {
+        position.value = withTiming(
+            (screenWidth / 4) * activeIdx,
+            { duration: 150 }
+        );
+    }, [activeIdx]);
+
+    const indicatorAnimatedStyle = useAnimatedStyle(() => ({
+        transform: [{ translateX: position.value }],
+    }));
+
+
+    // for socket connection 
+    const [socketOpen, setSocketOpen] = useState(false)
+    const socketTimerRef = useRef<number>(null)
+    useEffect(() => {
+        if (activeIdx == 2) {
+            if (socketTimerRef?.current) {
+                clearTimeout(socketTimerRef?.current)
+                socketTimerRef.current = null;
+            }
+            setSocketOpen(true)
+        } else {
+            socketTimerRef.current = setTimeout(() => {
+                setSocketOpen(false)
+                socketTimerRef.current = null
+            }, 10000)
+        }
+    }, [activeIdx])
+
 
     return (
-        <View style={{ flex: 1, backgroundColor: '#f72b2b' }}>
-            <View style={{ height: 100, backgroundColor: '#3a1e1e', flexDirection: 'row', justifyContent: 'space-between' , paddingTop : 20 }}>
-                <Text style={{ color: '#ffffff', fontSize: 20, marginVertical: 'auto', marginLeft: 40, fontWeight: 900 }}
-                > Notifications Center
-                </Text>
-            </View>
-            <View style={{ flex: 1, backgroundColor: '#e27a7a' }}>
-                <ScrollView>
-                    <Index />
+        <View style={{ flex: 1, backgroundColor: '#ffffff' }}>
+            <View style={{ flex: 1, backgroundColor: '#f3d6d6' }}>
+                <ScrollView
+                    ref={scrollViewRef}
+                    showsHorizontalScrollIndicator={false}
+                    horizontal
+                    pagingEnabled
+                    onMomentumScrollEnd={e => {
+                        const nextIdx = Math.round(e.nativeEvent.contentOffset.x / screenWidth)
+                        console.log('scrol set idx ', nextIdx);
+                        setActiveIdx(nextIdx)
+                    }}
+                >
+                    <View style={{ width: screenWidth }}>
+                        <GoogleLoginButton navigation={navigation} />
+                    </View>
+
+                    <View style={{ width: screenWidth }}>
+                        <ScrollView>
+                            <Index />
+                        </ScrollView>
+                    </View>
+                    <View style={{ width: screenWidth }}>
+                        {socketOpen ?
+                            <Chats navigation={navigation} />
+                            :
+                            <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+                                <ActivityIndicator size='large' />
+                            </View>
+                        }
+                    </View>
+
+                    <View style={{ width: screenWidth }}>
+                        <ProductPage navigation={navigation} />
+                    </View>
                 </ScrollView>
             </View>
-            <View style={{ backgroundColor: '#097d7f', height: 70, justifyContent: 'space-around', flexDirection: 'row', paddingBottom: 20 }}>
-                <TouchableOpacity
-                    onPress={() => navigation.navigate('Login')}>
-                    <Text style={{ color: '#ffffff', fontSize: 16, marginVertical: 'auto', textAlign: 'center', fontWeight: 900 }}
-                    >Login
-                    </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                    onPress={() => navigation.navigate('Chats')}>
-                    <Text style={{ color: '#ffffff', fontSize: 16, marginVertical: 'auto', textAlign: 'center', fontWeight: 900 }}
-                    >Chats
-                    </Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                    onPress={() => navigation.navigate('Product')}>
-                    <Text style={{ color: '#ffffff', fontSize: 16, marginVertical: 'auto', textAlign: 'center', fontWeight: 900 }}
-                    >Products
-                    </Text>
-                </TouchableOpacity>
+
+            {/* indicator */}
+            <View style={{ width: '100%', height: 8, backgroundColor: '#097d7f' }}>
+                <Animated.View style={[indicatorAnimatedStyle, { width: screenWidth / 4, height: '100%', backgroundColor: '#ffffff', borderRadius: 10 }]}>
+                </Animated.View>
             </View>
 
-        </View>
+            <View style={{ backgroundColor: '#097d7f', height: 70, justifyContent: 'space-around', flexDirection: 'row', paddingBottom: 20 }}>
+                {pages.map((item, idx) => (
+                    <TouchableOpacity key={idx}
+                        onPress={() => {
+                            setActiveIdx(idx)
+                            console.log('touch set idx ', idx);
+                            scrollViewRef?.current?.scrollTo({
+                                x: idx * screenWidth,
+                                animated: true
+                            })
+                        }}>
+                        <Image
+                            style={{ height: 30, width: 30, tintColor: '#ffffff', marginVertical: 'auto' }}
+                            source={item?.image} />
+                    </TouchableOpacity>
+                ))}
+            </View>
+
+        </View >
     );
 }
 export default HomePage

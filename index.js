@@ -8,7 +8,9 @@ import messaging from '@react-native-firebase/messaging';
 import notifee, { AndroidImportance, EventType } from '@notifee/react-native';
 
 import { navigate } from './src/utils/navigationRef';
-
+import serverLink from './src/utils/common'
+import { getOrCreateUser } from './src/utils/user';
+import { postRequest } from './src/utils/api';
 // firebase purpose 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
     console.log('bakground received message ', remoteMessage);
@@ -45,16 +47,54 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
     if (type === EventType.ACTION_PRESS) {
         switch (pressAction.id) {
             case 'mark-read':
-                await fetch(`http://192.168.29.41:3000/mark-read/`, {
+                await fetch(`${serverLink}/mark-read/`, {
                     method: 'GET',
                 })
                 await notifee.cancelNotification(notification.id)
                 break;
-            case 'reply':
+            case 'chats':
                 await notifee.cancelNotification(notification.id);
                 console.log('chats should be naviagted ');
                 navigate('Chats');
                 break;
+            case 'reply': {
+                try {
+                    console.log('Foreground reply:', detail.input);
+
+                    const user = await getOrCreateUser();
+
+                    await fetch(`http://192.168.29.22:3000/message`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            text: detail.input,
+                            senderId: user.userId,
+                            senderName: user.userName ?? '',
+                        }),
+                    });
+
+                    console.log("Message sent successfully");
+
+                } catch (error) {
+                    console.log("Reply failed:", error);
+                } finally {
+                    // VERY IMPORTANT — always clear notification spinner
+                    try {
+                        if (detail.notification?.id) {
+                            console.log(detail.notification?.id)
+                            await notifee.cancelNotification(detail.notification.id);
+                            console.log(detail.notification?.id, "cleanded")
+                        }
+                    } catch (e) {
+                        console.log("Failed to cancel notification:", e);
+                    }
+                }
+
+                break;
+            }
+
             default:
                 break;
         }
@@ -68,19 +108,53 @@ notifee.onForegroundEvent(async ({ type, detail }) => {
                 case 'cancel':
                     clearInterval(interval)
                     await notifee.stopForegroundService()
-                    break; 
+                    break;
                 case 'mark-read':
                     clearInterval(interval)
-                    await fetch(`http://192.168.29.41:3000/mark-read/`, {
+                    await fetch(`${serverLink}/mark-read/`, {
                         method: 'GET',
                     });
                     await notifee.stopForegroundService()
                     break;
-                case 'reply':
+                case 'chats':
                     navigate('Chats');
                     console.log('chats should be naviagted ');
                     break;
+                case 'reply': {
+                    try {
 
+                        const user = await getOrCreateUser();
+
+                        await fetch(`http://192.168.29.22:3000/message`, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            body: JSON.stringify({
+                                text: detail.input,
+                                senderId: user.userId,
+                                senderName: user.userName ?? '',
+                            }),
+                        });
+
+                        console.log("Message sent successfully");
+
+                    } catch (error) {
+                        console.log("Reply failed:", error);
+                    } finally {
+                        try {
+                            if (detail.notification?.id) {
+                                console.log(detail.notification?.id)
+                                await notifee.cancelNotification(detail.notification.id);
+                                console.log(detail.notification?.id, "cleanded")
+                            }
+                        } catch (e) {
+                            console.log("Failed to cancel notification:", e);
+                        }
+                    }
+
+                    break;
+                }
                 default:
                     break;
             }

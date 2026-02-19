@@ -1,12 +1,13 @@
 import React from 'react';
-import { View, Button, Alert, TouchableOpacity, Text } from 'react-native';
+import { View, Alert, TouchableOpacity, Text } from 'react-native';
+import { serverLink } from '../../utils/common';
 
 export default function RemotePushNotification() {
 
   const sendPushFromBackend = async () => {
     try {
       const response = await fetch(
-        "http://192.168.29.41:3000/send-notify"
+        `${serverLink}/send-notify`
       );
 
       const data = await response.json();
