@@ -41,10 +41,10 @@ const GroupChat = () => {
             setLoading(true)
             const response = await fetch(`${serverLink}/messages`);
             const data = await response.json();
-            console.log('data', data);
+            console.log('data', data.messages);
 
             // reverse because FlatList is inverted
-            setMessages([...data].reverse());
+            setMessages([...data.messages]);
 
             setLoading(false)
         } catch (error) {
@@ -102,7 +102,8 @@ const GroupChat = () => {
 
         ws.current.onmessage = (event) => {
             const parsed = JSON.parse(event.data);
-
+            console.log('parsed message ' , parsed);
+            
             if (parsed.type === "receive_message") {
                 setMessages(prev => [parsed.data, ...prev]);
             }
