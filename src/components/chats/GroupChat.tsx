@@ -189,15 +189,22 @@ const GroupChat = () => {
     return (
         <KeyboardAvoidingView
             style={{ flex: 1, backgroundColor: '#c9cac6' }}
-            behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+            behavior={Platform.OS === 'ios' ? 'padding' :'height'}
         >
             {isConnClose &&
-                <View style={{ height: 50, backgroundColor: '#f4050582', justifyContent: 'center', alignItems: 'center' }}>
-                    <Text style={{ fontSize: 16, color: '#ffffff' }}>Socket Not Connection </Text>
+                <View style={{ height: 50, backgroundColor: '#f4050582', justifyContent: 'center', alignItems: 'flex-start' }}>
+                    <Text style={{ fontSize: 16, color: '#ffffff' , marginLeft : 20  }}>Socket Not connected </Text>
+                    <TouchableOpacity
+                        style={{ position: 'absolute', right: 20, padding: 8, borderWidth: 1, borderColor: '#0000008a' , borderRadius : 10, backgroundColor : '#000000' }}
+                        onPress={() => {
+                            fetchMessages()
+                        }}>
+                        <Text style={{ color: '#ececec' }}>try again</Text>
+                    </TouchableOpacity>
                 </View>
             }
             {errorMessage &&
-                <View style={{ height: 50, backgroundColor: '#f4050582', justifyContent: 'center', alignItems: 'center' }}>
+                <View style={{ height: 50, backgroundColor: '#f4a00582', justifyContent: 'center', alignItems: 'center' }}>
                     <Text style={{ fontSize: 16, color: '#ffffff' }}>{errorMessage} </Text>
                 </View>
             }
@@ -219,6 +226,7 @@ const GroupChat = () => {
                     value={input}
                     onChangeText={setInput}
                     placeholder="Type a message..."
+                    placeholderTextColor={'#000000bf'}
                     style={styles.input}
                 />
                 <TouchableOpacity onPress={sendMessage} style={styles.sendButton}>

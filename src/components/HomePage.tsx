@@ -7,6 +7,7 @@ import GoogleLoginButton from "./Auth";
 import { useEffect, useRef, useState } from "react";
 import Images from "../utils/localImage";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const HomePage = ({ navigation }: { navigation: any }) => {
     const screenWidth = Dimensions.get('window').width;
@@ -14,16 +15,16 @@ const HomePage = ({ navigation }: { navigation: any }) => {
     const scrollViewRef = useRef<ScrollView | null>(null)
 
     const pages = [
-        { text: 'Login', image: Images.login },
+        { text: 'Products', image: Images.Products },
         { text: 'Notificaiton', image: Images.Notification },
         { text: 'Chats', image: Images.chat },
-        { text: 'Products', image: Images.Products }
+        { text: 'others', image: Images.send },
+        { text: 'Login', image: Images.login },
     ]
     useEffect(() => {
         setActiveIdx(2)
         scrollViewRef?.current?.scrollTo({
             x: 2 * screenWidth,
-            animated: true
         })
     }, [])
 
@@ -31,7 +32,7 @@ const HomePage = ({ navigation }: { navigation: any }) => {
 
     useEffect(() => {
         position.value = withTiming(
-            (screenWidth / 4) * activeIdx,
+            (screenWidth / pages.length) * activeIdx,
             { duration: 150 }
         );
     }, [activeIdx]);
@@ -58,7 +59,7 @@ const HomePage = ({ navigation }: { navigation: any }) => {
             }, 1000)
         }
     }, [activeIdx])
-
+    const { bottom } = useSafeAreaInsets()
 
     return (
         <View style={{ flex: 1, backgroundColor: '#ffffff' }}>
@@ -74,8 +75,9 @@ const HomePage = ({ navigation }: { navigation: any }) => {
                         setActiveIdx(nextIdx)
                     }}
                 >
+
                     <View style={{ width: screenWidth }}>
-                        <GoogleLoginButton navigation={navigation} />
+                        <ProductPage navigation={navigation} />
                     </View>
 
                     <View style={{ width: screenWidth }}>
@@ -83,6 +85,7 @@ const HomePage = ({ navigation }: { navigation: any }) => {
                             <Index />
                         </ScrollView>
                     </View>
+
                     <View style={{ width: screenWidth }}>
                         {socketOpen ?
                             <Chats navigation={navigation} />
@@ -94,18 +97,23 @@ const HomePage = ({ navigation }: { navigation: any }) => {
                     </View>
 
                     <View style={{ width: screenWidth }}>
-                        <ProductPage navigation={navigation} />
+                        <Text>nothing page</Text>
                     </View>
+
+                    <View style={{ width: screenWidth }}>
+                        <GoogleLoginButton navigation={navigation} />
+                    </View>
+
                 </ScrollView>
             </View>
 
             {/* indicator */}
             <View style={{ width: '100%', height: 8, backgroundColor: '#097d7f' }}>
-                <Animated.View style={[indicatorAnimatedStyle, { width: screenWidth / 4, height: '100%', backgroundColor: '#ffffff', borderRadius: 10 }]}>
+                <Animated.View style={[indicatorAnimatedStyle, { width: screenWidth / pages.length, height: '100%', backgroundColor: '#ffffff', borderRadius: 10 }]}>
                 </Animated.View>
             </View>
 
-            <View style={{ backgroundColor: '#097d7f', height: 70, justifyContent: 'space-around', flexDirection: 'row', paddingBottom: 20 }}>
+            <View style={{ backgroundColor: '#097d7f', height: 50 + bottom, justifyContent: 'space-around', flexDirection: 'row', paddingBottom: 20 }}>
                 {pages.map((item, idx) => (
                     <TouchableOpacity key={idx}
                         onPress={() => {
