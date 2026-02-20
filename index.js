@@ -89,7 +89,7 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
 
                     const user = await getOrCreateUser();
 
-                    await fetch(`http://10.75.18.26:3000/message`, {
+                    await fetch(`http://192.168.29.22:3000/message`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -153,7 +153,7 @@ notifee.onForegroundEvent(async ({ type, detail }) => {
 
                         const user = await getOrCreateUser();
 
-                        await fetch(`http://10.75.18.26:3000/message`, {
+                        await fetch(`http://192.168.29.22:3000/message`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
