@@ -6,20 +6,21 @@ import Chats from "./chats/Chats";
 import GoogleLoginButton from "./Auth";
 import { useEffect, useRef, useState } from "react";
 import Images from "../utils/localImage";
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { Extrapolation, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withClamp, withDecay, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const HomePage = ({ navigation }: { navigation: any }) => {
+    const { top, bottom } = useSafeAreaInsets()
     const screenWidth = Dimensions.get('window').width;
     const [activeIdx, setActiveIdx] = useState(1)
     const scrollViewRef = useRef<ScrollView | null>(null)
 
     const pages = [
-        { text: 'Products', image: Images.Products },
-        { text: 'Notificaiton', image: Images.Notification },
-        { text: 'Chats', image: Images.chat },
-        { text: 'others', image: Images.send },
-        { text: 'Login', image: Images.login },
+        { text: 'Products', image: Images.Products, backgroundColor: '#1e203a', },
+        { text: 'Notificaiton', image: Images.Notification, backgroundColor: '#3a1e1e' },
+        { text: 'Chats', image: Images.chat, backgroundColor: '#016e63' },
+        { text: 'others', image: Images.send, backgroundColor: '#a59fd0' },
+        { text: 'Login', image: Images.login, backgroundColor: '#568ee2' },
     ]
     useEffect(() => {
         setActiveIdx(2)
@@ -27,19 +28,6 @@ const HomePage = ({ navigation }: { navigation: any }) => {
             x: 2 * screenWidth,
         })
     }, [])
-
-    const position = useSharedValue(0);
-
-    useEffect(() => {
-        position.value = withTiming(
-            (screenWidth / pages.length) * activeIdx,
-            { duration: 150 }
-        );
-    }, [activeIdx]);
-
-    const indicatorAnimatedStyle = useAnimatedStyle(() => ({
-        transform: [{ translateX: position.value }],
-    }));
 
 
     // for socket connection 
@@ -59,19 +47,42 @@ const HomePage = ({ navigation }: { navigation: any }) => {
             }, 1000)
         }
     }, [activeIdx])
-    const { bottom } = useSafeAreaInsets()
 
+    // animations
+    const position = useSharedValue(0);
+    const indicatorWidth = screenWidth / pages.length
+
+    const indicatorAnimatedStyle = useAnimatedStyle(() => ({
+        transform: [{ translateX: position.value }],
+    }));
+
+    const scrollHandler = useAnimatedScrollHandler({
+        onScroll: (event) => {
+            position.value =
+                (event.contentOffset.x / screenWidth) * indicatorWidth;
+        },
+    });
     return (
         <View style={{ flex: 1, backgroundColor: '#ffffff' }}>
             <View style={{ flex: 1, backgroundColor: '#f3d6d6' }}>
-                <ScrollView
+                <View style={{
+                    flexDirection: 'row', justifyContent: 'space-between',
+                    height: 50 + top, paddingTop: top- 20,
+                    backgroundColor: pages[activeIdx].backgroundColor
+                }}>
+                    <Text style={{ color: '#ffffff', fontSize: 20, marginVertical: 'auto', marginLeft: 20, fontWeight: 900 }}>
+                        {pages[activeIdx].text}
+                    </Text>
+                </View>
+                <Animated.ScrollView
                     ref={scrollViewRef}
                     showsHorizontalScrollIndicator={false}
                     horizontal
                     pagingEnabled
+                    onScroll={scrollHandler}
+                    scrollEventThrottle={16}
                     onMomentumScrollEnd={e => {
                         const nextIdx = Math.round(e.nativeEvent.contentOffset.x / screenWidth)
-                        console.log('scrol set idx ', nextIdx);
                         setActiveIdx(nextIdx)
                     }}
                 >
@@ -104,13 +115,12 @@ const HomePage = ({ navigation }: { navigation: any }) => {
                         <GoogleLoginButton navigation={navigation} />
                     </View>
 
-                </ScrollView>
+                </Animated.ScrollView>
             </View>
 
             {/* indicator */}
             <View style={{ width: '100%', height: 8, backgroundColor: '#097d7f' }}>
-                <Animated.View style={[indicatorAnimatedStyle, { width: screenWidth / pages.length, height: '100%', backgroundColor: '#ffffff', borderRadius: 10 }]}>
-                </Animated.View>
+                <Animated.View style={[indicatorAnimatedStyle, { width: screenWidth / pages.length, height: '100%', backgroundColor: '#ffffff', borderRadius: 10 }]} />
             </View>
 
             <View style={{ backgroundColor: '#097d7f', height: 50 + bottom, justifyContent: 'space-around', flexDirection: 'row', paddingBottom: 20 }}>

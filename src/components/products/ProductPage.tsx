@@ -84,14 +84,6 @@ export default function ProductPage({ navigation }: { navigation: any }) {
     }
     return (
         <View style={{ flex: 1, backgroundColor: '#f4f6fa' }}>
-            {/* HEADER */}
-            <View style={styles.header}>
-                <TouchableOpacity onPress={() => navigation.pop()}>
-                    <Text style={styles.backBtn}>🔙</Text>
-                </TouchableOpacity>
-
-                <Text style={styles.headerTitle}>Products Page</Text>
-            </View>
 
             {/* PRODUCT LIST */}
             <FlatList
@@ -109,7 +101,6 @@ export default function ProductPage({ navigation }: { navigation: any }) {
 const styles = StyleSheet.create({
     header: {
         height: 100,
-        backgroundColor: '#1e203a',
         flexDirection: 'row',
         alignItems: 'center',
         paddingTop: 30,

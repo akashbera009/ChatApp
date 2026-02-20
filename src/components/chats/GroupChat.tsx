@@ -14,6 +14,7 @@ import {
 import { serverLink, socketLink } from '../../utils/common';
 import { getOrCreateUser } from '../../utils/user';
 import Images from '../../utils/localImage';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 interface Message {
     id: string;
     text: string;
@@ -30,12 +31,14 @@ interface user {
 const GroupChat = () => {
     const [currentUser, setCurrentUser] = useState<user | null>(null);
     const [loading, setLoading] = useState(false)
-
+    const { top, bottom } = useSafeAreaInsets()
     const [messages, setMessages] = useState<Message[]>([])
     const [input, setInput] = useState('');
     const [isConnClose, setIsConnClose] = useState(true)
     const [errorMessage, setErrorMessage] = useState('')
     const ws = useRef<WebSocket | null>(null);
+    const reconnectTimeout = useRef<number | null>(null);
+    const shouldReconnect = useRef(true);
 
     // API based initial message fetch 
     const fetchMessages = useCallback(async () => {
@@ -97,18 +100,20 @@ const GroupChat = () => {
 
         init();
     }, []);
-    // socket connection 
-    useEffect(() => {
+
+    // socket connect-reconnect function
+    const connectWebSocket = () => {
+        console.log("Trying to connect...");
+
         ws.current = new WebSocket(socketLink);
 
         ws.current.onopen = () => {
             console.log("Connected to WebSocket");
-            setIsConnClose(false)
+            setIsConnClose(false);
         };
 
         ws.current.onmessage = (event) => {
             const parsed = JSON.parse(event.data);
-            console.log('parsed message ', parsed);
 
             if (parsed.type === "receive_message") {
                 setMessages(prev => [parsed.data, ...prev]);
@@ -121,14 +126,62 @@ const GroupChat = () => {
 
         ws.current.onclose = () => {
             console.log("WS disconnected");
-            setIsConnClose(true)
+            setIsConnClose(true);
+
+            if (shouldReconnect.current) {
+                console.log("Reconnecting in 2 seconds...");
+                reconnectTimeout.current = setTimeout(() => {
+                    connectWebSocket();
+                }, 2000);
+            }
         };
+    };
+    useEffect(() => {
+        shouldReconnect.current = true;
+        connectWebSocket();
 
         return () => {
+            shouldReconnect.current = false;
+
+            if (reconnectTimeout.current) {
+                clearTimeout(reconnectTimeout.current);
+            }
+
             ws.current?.close();
-            setErrorMessage('')
         };
     }, []);
+    // // socket connection 
+    // useEffect(() => {
+    //     ws.current = new WebSocket(socketLink);
+
+    //     ws.current.onopen = () => {
+    //         console.log("Connected to WebSocket");
+    //         setIsConnClose(false)
+    //     };
+
+    //     ws.current.onmessage = (event) => {
+    //         const parsed = JSON.parse(event.data);
+    //         console.log('parsed message ', parsed);
+
+    //         if (parsed.type === "receive_message") {
+    //             setMessages(prev => [parsed.data, ...prev]);
+    //         }
+    //     };
+
+    //     ws.current.onerror = (err) => {
+    //         console.log("WS error:", err);
+    //     };
+
+    //     ws.current.onclose = () => {
+    //         console.log("WS disconnected");
+    //         setIsConnClose(true)
+    //     };
+
+    //     return () => {
+    //         ws.current?.close();
+    //         setErrorMessage('')
+    //     };
+    // }, []);
     // handshake upon connection establishment 
     useEffect(() => {
         if (currentUser && ws.current?.readyState === WebSocket.OPEN) {
@@ -143,6 +196,12 @@ const GroupChat = () => {
             console.log('handshake complete for fcm ', currentUser?.fcmToken);
         }
     }, [currentUser])
+
+    // retry if socjket failed 
+    const retryConnection = () => {
+        fetchMessages()
+    }
+
     // socket based message send 
     const sendMessage = () => {
         if (!input.trim() || !currentUser) return;
@@ -185,20 +244,18 @@ const GroupChat = () => {
         );
     };
 
-
     return (
         <KeyboardAvoidingView
             style={{ flex: 1, backgroundColor: '#c9cac6' }}
-            behavior={Platform.OS === 'ios' ? 'padding' :'height'}
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            keyboardVerticalOffset={50 + top}
         >
             {isConnClose &&
                 <View style={{ height: 50, backgroundColor: '#f4050582', justifyContent: 'center', alignItems: 'flex-start' }}>
-                    <Text style={{ fontSize: 16, color: '#ffffff' , marginLeft : 20  }}>Socket Not connected </Text>
+                    <Text style={{ fontSize: 16, color: '#ffffff', marginLeft: 20 }}>Socket Not connected </Text>
                     <TouchableOpacity
-                        style={{ position: 'absolute', right: 20, padding: 8, borderWidth: 1, borderColor: '#0000008a' , borderRadius : 10, backgroundColor : '#000000' }}
-                        onPress={() => {
-                            fetchMessages()
-                        }}>
+                        style={{ position: 'absolute', right: 20, padding: 8, borderWidth: 1, borderColor: '#0000008a', borderRadius: 10, backgroundColor: '#000000' }}
+                        onPress={retryConnection}>
                         <Text style={{ color: '#ececec' }}>try again</Text>
                     </TouchableOpacity>
                 </View>

@@ -8,11 +8,11 @@ import RemotePushNotification from "./RemotePushNotification"
 export const Index = () => {
     return (
         <View style={styles.container}>
-            <View style={{ height: 100, backgroundColor: '#3a1e1e', flexDirection: 'row', justifyContent: 'space-between', paddingTop: 20 }}>
+            {/* <View style={{ height: 100, backgroundColor: '#3a1e1e', flexDirection: 'row', justifyContent: 'space-between', paddingTop: 20 }}>
                 <Text style={{ color: '#ffffff', fontSize: 20, marginVertical: 'auto', marginLeft: 40, fontWeight: 900 }}
                 > Notifications Center
                 </Text>
-            </View>
+            </View> */}
             <BasicNotificaiton />
 
             <RemotePushNotification />

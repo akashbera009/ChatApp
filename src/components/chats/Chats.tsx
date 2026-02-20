@@ -54,12 +54,6 @@ const Chats = ({ navigation }: { navigation: any }) => {
   }
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ height: 100, backgroundColor: '#016e63', flexDirection: 'row', alignItems: 'center', paddingTop: 20, paddingLeft: 10 }}>
-        <Text style={{ color: '#ffffff', fontSize: 20, marginVertical: 'auto', marginLeft: 5, fontWeight: 900 }}
-        >Chats
-        </Text>
-      </View>
-
       <View style={{ flexDirection: 'row' }}>
         <TouchableOpacity onPress={() => scheduleGroupMessage(500)}
           style={[{ height: 44, backgroundColor: '#eaab1a' }, styles.buttonStyle]}>

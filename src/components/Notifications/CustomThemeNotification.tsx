@@ -69,7 +69,7 @@ export const CustomThemeNotification = () => {
     return (
         <View style={styles.container}>
             <Text style={{ color: '#232121' }}>
-                HTML designed notification
+                HTML designed notification (for android only)
             </Text>
             <TouchableOpacity
                 style={styles.button}
