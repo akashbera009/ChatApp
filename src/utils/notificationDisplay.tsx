@@ -16,6 +16,7 @@ export const displayNOtification = async ({ title, body, message }: notification
     const channelId = await notifee.createChannel({
       id: 'chats',
       name: 'Chatting Channel',
+      importance: AndroidImportance.HIGH,
     });
 
     // Display a notification

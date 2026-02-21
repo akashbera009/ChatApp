@@ -10,7 +10,6 @@ import notifee, { AndroidBadgeIconType, AndroidImportance, EventType } from '@no
 import { navigate } from './src/utils/navigationRef';
 import serverLink from './src/utils/common'
 import { getOrCreateUser } from './src/utils/user';
-import { postRequest } from './src/utils/api';
 // firebase purpose 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
     console.log('bakground received message ', remoteMessage);
@@ -30,6 +29,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
         body,
         android: {
             channelId, 
+            autoCancel : true,
             color: '#af724c',
             smallIcon: 'ic_launcher_foreground',
             largeIcon: 'https://imgs.search.brave.com/u2tjOLnBiYESXy8qC1uF1k7phFV09UOW7uVXDTAyJE0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91eHdp/bmcuY29tL3dwLWNv/bnRlbnQvdGhlbWVz/L3V4d2luZy9kb3du/bG9hZC9icmFuZHMt/YW5kLXNvY2lhbC1t/ZWRpYS9nb29nbGUt/ZmlyZWJhc2UtaWNv/bi5zdmc',
@@ -131,8 +131,8 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
 });
 // app open state 
 notifee.onForegroundEvent(async ({ type, detail }) => {
-    console.log('app open forreground state ' , detail ,type);
-    
+    console.log('app open forreground state ', detail, type);
+
     try {
         if (type === EventType.ACTION_PRESS) {
             switch (detail.pressAction.id) {

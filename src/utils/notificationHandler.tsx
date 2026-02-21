@@ -2,6 +2,7 @@ import messaging from '@react-native-firebase/messaging';
 import { PermissionsAndroid, Platform } from "react-native";
 import notifee, { AndroidBadgeIconType, AndroidImportance, EventType } from '@notifee/react-native';
 import { navigate } from './navigationRef';
+import { displayNOtification } from './notificationDisplay';
 
 export const requestNotificationPermission = async (): Promise<Boolean> => {
     if (Platform.OS === 'ios') {
@@ -75,7 +76,7 @@ export const getFCMToken = async (
  * Set up listeners to log incoming FCM notifications/messages
  * (foreground + when opened from a notification)
  */
-export const setupNotificationListeners = (): (() => void) => {
+export const  setupNotificationListeners = (): (() => void) => {
     // 3️⃣ Foreground listener
     const unsubscribeOnMessage = messaging().onMessage(async remoteMessage => {
         console.log('FCM message received in foreground:', remoteMessage);
@@ -92,45 +93,8 @@ export const setupNotificationListeners = (): (() => void) => {
             (data.message as string) ||
             '';
 
-        const channelId = await ensureAndroidChannel();
-        await notifee.displayNotification({
-            title,
-            body,
-            android: {
-                channelId,
-                color: '#020202',
-                smallIcon: 'ic_launcher_foreground',
-                largeIcon: 'https://imgs.search.brave.com/u2tjOLnBiYESXy8qC1uF1k7phFV09UOW7uVXDTAyJE0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91eHdp/bmcuY29tL3dwLWNv/bnRlbnQvdGhlbWVz/L3V4d2luZy9kb3du/bG9hZC9icmFuZHMt/YW5kLXNvY2lhbC1t/ZWRpYS9nb29nbGUt/ZmlyZWJhc2UtaWNv/bi5zdmc',
-                badgeIconType: AndroidBadgeIconType.SMALL,  // badge 
-                importance: AndroidImportance.HIGH,// importance
-                pressAction: {
-                    id: 'default',
-                },
-                actions: [
-                    {
-                        title: 'mark as read',
-                        pressAction: { id: 'mark-read' }
-                    },
-                    {
-                        title: 'open chat',
-                        pressAction: { id: 'chats' }
-                    },
-                    {
-                        title: 'reply',
-                        pressAction: { id: 'reply' },
-                        // input : true
-                        input: {
-                            allowFreeFormInput: true,
-                            choices: ['yes', 'no', 'maybe'],
-                            editableChoices: true,
-                            placeholder: 'Reply to Sarah...'
-                        },
-
-                    }
-                ],
-            },
-        });
-
+        await ensureAndroidChannel();
+        displayNOtification({ title, body, message: 'Foreground message:' })
     });
     const unsubscribeOnNotificationOpened = messaging().onNotificationOpenedApp(
         remoteMessage => {
