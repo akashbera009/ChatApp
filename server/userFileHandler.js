@@ -37,6 +37,8 @@ async function saveOrUpdateUser(parsed) {
         userName: parsed.userName,
         fcm_token: parsed.fcm_token,
     };
+    console.log(' user Obj ' , userObj);
+    
 
     if (existingIndex !== -1) {
         data.users[existingIndex] = userObj;

@@ -1,24 +1,5 @@
 {
   "users": [
-    {
-      "userId": "1771523717315",
-      "userName": "User-eEBBM",
-      "fcm_token": "eEBBMWPX2UKMkUN3JCWcRv:APA91bG4iEThJWpuUtNg_-7a6qoiz7oDO2HJroFfRrrvJefcIvSRYgqxgF-uy44JuRZQuNDH6ju5W3bnHEbeFG44Pak8luLCY4MXnutRz82rIx5x01CXQDg"
-    },
-    {
-      "userId": "1771560867923",
-      "userName": "User-cZ3R1",
-      "fcm_token": "cZ3R1QPYRHK9IdTnIdqsHm:APA91bHOU4MLV1Nahr0xyBRGfOcNe8hDL9nR7m8HQEl-FkvzqdK86Vw44ZZmty6JULFKtlomNTiNV_PWwTi7kZMjhbE1Z64AFlcP5IiOjX1Af-qsDW1JqWY"
-    },
-    {
-      "userId": "1771561871732",
-      "userName": "User-ffPIy",
-      "fcm_token": "ffPIyDGARoKx0buIwM15Ea:APA91bFcbraFK-8yuuST_XuGSoRnRnZNJv9208G7NQO3nPpmYQtur7YxKkRnA5X9udZXn2tSkp3WrQsiZ3Ax7paP_1U1JSY74REt145azeTS8CQF5xJxftU"
-    },
-    {
-      "userId": "1771593638575",
-      "userName": "User-undefined",
-      "fcm_token": "fZOke6oXk0IHhYH9FP_5A8:APA91bHOo7nk1jbn-fsSJ215YAWadMIB66a3o8PllSl2uuF0bZzkbDOwISD05IgN2ZXClsrS1koM6FCDDjRxeQLm9xZUBRpqLM6cACWu1iL0TsCEKE-aJDs"
-    }
+
   ]
 }

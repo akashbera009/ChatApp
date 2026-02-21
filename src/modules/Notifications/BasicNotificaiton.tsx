@@ -6,7 +6,7 @@ import {
     TouchableOpacity,
 } from "react-native";
 import notifee from '@notifee/react-native';
-import { displayNOtification } from "../../utils/notificationHandler";
+import { displayNOtification } from "../../utils/notificationDisplay";
 
 const BasicNotificaiton = () => {
     const onDisplayNotification = () => {

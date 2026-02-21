@@ -15,6 +15,8 @@ export const getOrCreateUser = async () => {
         if (!userId || !userName) {
             // userId = nanoid()
             userId = `${Date.now()}`
+            // console.log('user ');
+            
             userName = "User-" + fcmToken?.substring(0, 5);
 
             await AsyncStorage.setItem(USER_ID_KEY, userId);

@@ -1,40 +1,35 @@
 import messaging from '@react-native-firebase/messaging';
 import { useEffect } from 'react';
-import { displayNOtification } from './src/utils/notificationHandler';
+import { displayNOtification } from './src/utils/notificationDisplay';
 
 import notifee, { EventType } from '@notifee/react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import { NavigationContainer } from '@react-navigation/native';
-import HomePage  from './src/components/HomePage';
-import ProductPage from './src/components/products/ProductPage';
-import GoogleLoginButton from './src/components/Auth';
-import Chats from './src/components/chats/Chats';
-import { navigationRef } from './src/utils/navigationRef';
 import { RootStackParamList } from './src/utils/types';
-import ProductDetails from './src/components/products/DetailsPage';
+
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { getFCMToken, requestNotificationPermission } from './src/utils/notificationHandler';
+import { RootNavigator } from './src/router/RootNavigator';
 export default function App() {
 
   useEffect(() => {
     async function setupNotifications() {
       // 1️⃣ Request permission (important for iOS)
-      const authStatus = await messaging().requestPermission();
-      const enabled =
-        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-        authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-        
-      if (enabled) {
+      const permissionEnabled = await requestNotificationPermission()
+      if (permissionEnabled) {
         console.log('Permission granted');
       }
 
       // 2️⃣ Get FCM token
-      const token = await messaging().getToken();
+      const token = await getFCMToken()
       console.log('FCM Token:', token);
-      try {
-        await AsyncStorage.setItem('FCM_TOKEN' , token)
-        console.log('saved fcm to storage');
-      } catch (error) {
-          console.warn(error)
+
+      if (token) {
+        try {
+          await AsyncStorage.setItem('FCM_TOKEN', token)
+          console.log('saved fcm to storage');
+        } catch (error) {
+          console.error(error)
+        }
       }
 
       const apnsToken = await messaging().getAPNSToken();
@@ -91,18 +86,7 @@ export default function App() {
   }, []);
 
 
-
-const Stack = createNativeStackNavigator<RootStackParamList>();
-
   return (
-    <NavigationContainer ref={navigationRef}>
-      <Stack.Navigator  screenOptions={{headerShown : false}}>
-        <Stack.Screen name="Home" component={HomePage} />
-        <Stack.Screen name="Product" component={ProductPage} />
-        <Stack.Screen name="ProductDetails" component={ProductDetails} />
-        <Stack.Screen name="Login" component={GoogleLoginButton} />
-        <Stack.Screen name="Chats" component={Chats} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <RootNavigator />
   );
 }

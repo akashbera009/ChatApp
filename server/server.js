@@ -278,6 +278,25 @@ async function sendPushToOthers(senderId, text, senderName) {
       return;
     }
 
+    /*. this is official docs format [for ]
+      admin.messaging().sendToDevice(
+      [], // device fcm tokens...
+      {
+        data: {
+          owner: JSON.stringify(owner),
+          user: JSON.stringify(user),
+          picture: JSON.stringify(picture),
+        },
+      },
+      {
+        // Required for background/quit data-only messages on iOS
+        contentAvailable: true,
+        // Required for background/quit data-only messages on Android
+        priority: 'high',
+      },
+    )
+     */
+
     await admin.messaging().sendEachForMulticast({
       tokens,   // ✅ THIS IS REQUIRED
       data: {
@@ -296,6 +315,7 @@ async function sendPushToOthers(senderId, text, senderName) {
         },
         payload: {
           aps: {
+            // contentAvailable: true, // [in docs this in written]
             alert: {
               title: senderName,
               body: text,

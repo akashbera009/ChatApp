@@ -44,7 +44,7 @@ const GroupChat = () => {
     const [isConnClose, setIsConnClose] = useState(true)
     const [errorMessage, setErrorMessage] = useState('')
     const ws = useRef<WebSocket | null>(null);
-    const reconnectTimeout = useRef<number | null>(null);
+    const reconnectTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
     const shouldReconnect = useRef(true);
 
     // API based initial message fetch 
@@ -59,20 +59,20 @@ const GroupChat = () => {
             const data = await response.json();
             console.log('raw datat ', data);
             // console.log('cleitn page no', pageNo?.current);
-            if (data?.currentPage !== page) {
-                console.log('not same page fetching ', pageNo?.current, ' and ', data?.currentPage);
+            // if (data?.currentPage !== page) {
+            console.log('not same page fetching ', pageNo?.current, ' and ', data?.currentPage);
 
-                // reverse because FlatList is inverted
-                const mergedData = [...messages, ...data.messages]
-                console.log('merged data ', mergedData);
-                setMessages(prev => [...prev, ...data.messages]);
+            // reverse because FlatList is inverted
+            const mergedData = [...messages, ...data.messages]
+            console.log('merged data ', mergedData);
+            setMessages(prev => [...prev, ...data.messages]);
 
-                console.log('lets check the state  ', messages);
+            console.log('lets check the state  ', messages);
 
-            } else {
-                console.log('same page fetched . no merge');
+            // } else {
+            //     console.log('same page fetched . no merge');
 
-            }
+            // }
 
             setLoading(false)
             setIsDataFetching(false)
@@ -81,7 +81,7 @@ const GroupChat = () => {
             console.log("Error fetching messages:", error);
             setErrorMessage('Network error')
         }
-    }, [currentUser?.userId, messages, limit])
+    }, [currentUser?.userId, limit])
 
     // initial message load
     useEffect(() => {
@@ -101,7 +101,7 @@ const GroupChat = () => {
         };
 
         loadMessages();
-    }, [currentUser?.userId, fetchMessages]);
+    }, [currentUser?.userId]);
 
     //  fetch and merge new message 
     const fetchNewMessageAndMerge = () => {

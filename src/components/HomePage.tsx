@@ -1,8 +1,8 @@
 import { ActivityIndicator, Dimensions, Image, ScrollView, Text, TouchableOpacity } from "react-native";
 import { View } from "react-native";
-import { Index } from "./Notifications/Index";
-import ProductPage from "./products/ProductPage";
-import Chats from "./chats/Chats";
+import { Index } from "../modules/Notifications/Index";
+import ProductPage from "../modules/products/ProductPage";
+import Chats from "../modules/chats/Chats";
 import GoogleLoginButton from "./Auth";
 import { useEffect, useRef, useState } from "react";
 import Images from "../utils/localImage";
