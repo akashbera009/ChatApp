@@ -62,7 +62,7 @@ app.get("/mark-read", (req, res) => {
 app.get("/send-notify", async (req, res) => {
   try {
     const message = {
-      token: "eEBBMWPX2UKMkUN3JCWcRv:APA91bG4iEThJWpuUtNg_-7a6qoiz7oDO2HJroFfRrrvJefcIvSRYgqxgF-uy44JuRZQuNDH6ju5W3bnHEbeFG44Pak8luLCY4MXnutRz82rIx5x01CXQDg",
+      token: "f-kP1P83Q0alc6E8O3Vqoi:APA91bGv_SjUv7jUD5q6u1ZAxJmx6aeA7jxHerT6-eed6jKbkMb1NCdClQPYeZx0ZbNWNvynBgx_gzqjdVKAPn8r7xlQU5QbxFdEeFgmwCFWr0-Ezz8aUkE",
       // token: "cZ3R1QPYRHK9IdTnIdqsHm:APA91bHOU4MLV1Nahr0xyBRGfOcNe8hDL9nR7m8HQEl-FkvzqdK86Vw44ZZmty6JULFKtlomNTiNV_PWwTi7kZMjhbE1Z64AFlcP5IiOjX1Af-qsDW1JqWY",
 
       data: {

@@ -6,7 +6,7 @@ import Chats from "../modules/chats/Chats";
 import GoogleLoginButton from "./Auth";
 import { useEffect, useRef, useState } from "react";
 import Images from "../utils/localImage";
-import Animated, { Extrapolation, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withClamp, withDecay, withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withClamp, withDecay, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const HomePage = ({ navigation }: { navigation: any }) => {

@@ -35,7 +35,6 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
             largeIcon: 'https://imgs.search.brave.com/u2tjOLnBiYESXy8qC1uF1k7phFV09UOW7uVXDTAyJE0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91eHdp/bmcuY29tL3dwLWNv/bnRlbnQvdGhlbWVz/L3V4d2luZy9kb3du/bG9hZC9icmFuZHMt/YW5kLXNvY2lhbC1t/ZWRpYS9nb29nbGUt/ZmlyZWJhc2UtaWNv/bi5zdmc',
             badgeIconType: AndroidBadgeIconType.SMALL,  // badge 
             importance: AndroidImportance.HIGH,// importance
-            importance: AndroidImportance.HIGH,
             pressAction: {
                 id: 'default',
             },
@@ -67,6 +66,10 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
 });
 
 
+const networkUrl = 'http://192.168.29.240:3000'
+
+
+// notifee's EVENTS 
 // app kill/background state (notoifee)
 notifee.onBackgroundEvent(async ({ type, detail }) => {
     const { notification, pressAction } = detail;
@@ -89,7 +92,7 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
 
                     const user = await getOrCreateUser();
 
-                    await fetch(`http://10.75.18.253:3000/message`, {
+                    await fetch(`${networkUrl}/message`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -153,7 +156,7 @@ notifee.onForegroundEvent(async ({ type, detail }) => {
 
                         const user = await getOrCreateUser();
 
-                        await fetch(`http://10.75.18.253:3000/message`, {
+                        await fetch(`${networkUrl}/message`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',
