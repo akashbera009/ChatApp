@@ -1,0 +1,5 @@
+{
+  "ignore": ["messages.json", "users.json", "data.json"],
+  "watch": ["*.js"],
+  "ext": "js"
+}

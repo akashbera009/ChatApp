@@ -1,0 +1,326 @@
+{
+  "todos": [
+    {
+      "id": "1",
+      "heading": "Setup project repository",
+      "description": "Initialize Git repository and push initial project structure.",
+      "completed": false,
+      "createdAt": "2026-02-01T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "heading": "Install dependencies",
+      "description": "Install Node.js, Express, and required npm packages.",
+      "completed": true,
+      "createdAt": "2026-02-01T10:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "heading": "Create basic server",
+      "description": "Setup Express server with basic configuration.",
+      "completed": true,
+      "createdAt": "2026-02-01T11:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "heading": "Setup JSON database",
+      "description": "Create data.json file to store todos locally.",
+      "completed": true,
+      "createdAt": "2026-02-01T11:30:00.000Z"
+    },
+    {
+      "id": "5",
+      "heading": "Add GET todos API",
+      "description": "Implement endpoint to fetch all todos.",
+      "completed": true,
+      "createdAt": "2026-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "heading": "Add POST todo API",
+      "description": "Implement endpoint to create a new todo item.",
+      "completed": true,
+      "createdAt": "2026-02-01T12:30:00.000Z"
+    },
+    {
+      "id": "7",
+      "heading": "Add PUT todo API",
+      "description": "Implement endpoint to update todo title or status.",
+      "completed": false,
+      "createdAt": "2026-02-01T13:00:00.000Z"
+    },
+    {
+      "id": "8",
+      "heading": "Add DELETE todo API",
+      "description": "Implement endpoint to delete a todo by id.",
+      "completed": false,
+      "createdAt": "2026-02-01T13:30:00.000Z"
+    },
+    {
+      "id": "9",
+      "heading": "Add validation",
+      "description": "Validate request body for creating and updating todos.",
+      "completed": false,
+      "createdAt": "2026-02-01T14:00:00.000Z"
+    },
+    {
+      "id": "10",
+      "heading": "Error handling",
+      "description": "Handle common API errors gracefully.",
+      "completed": false,
+      "createdAt": "2026-02-01T14:30:00.000Z"
+    },
+    {
+      "id": "11",
+      "heading": "Frontend integration",
+      "description": "Connect todo API with frontend application.",
+      "completed": false,
+      "createdAt": "2026-02-02T09:00:00.000Z"
+    },
+    {
+      "id": "12",
+      "heading": "UI for todo list",
+      "description": "Design UI to list all todos with status indicator.",
+      "completed": false,
+      "createdAt": "2026-02-02T09:30:00.000Z"
+    },
+    {
+      "id": "13",
+      "heading": "Add create todo UI",
+      "description": "UI form to create a new todo.",
+      "completed": false,
+      "createdAt": "2026-02-02T10:00:00.000Z"
+    },
+    {
+      "id": "14",
+      "heading": "Add edit todo UI",
+      "description": "Allow editing todo heading and description.",
+      "completed": false,
+      "createdAt": "2026-02-02T10:30:00.000Z"
+    },
+    {
+      "id": "15",
+      "heading": "Add delete confirmation",
+      "description": "Confirm before deleting a todo item.",
+      "completed": false,
+      "createdAt": "2026-02-02T11:00:00.000Z"
+    },
+    {
+      "id": "16",
+      "heading": "Filter completed todos",
+      "description": "Add option to filter completed and pending todos.",
+      "completed": false,
+      "createdAt": "2026-02-02T11:30:00.000Z"
+    },
+    {
+      "id": "17",
+      "heading": "Search todos",
+      "description": "Implement search by heading or description.",
+      "completed": false,
+      "createdAt": "2026-02-02T12:00:00.000Z"
+    },
+    {
+      "id": "18",
+      "heading": "Refactor code",
+      "description": "Clean up server code and improve structure.",
+      "completed": false,
+      "createdAt": "2026-02-02T12:30:00.000Z"
+    },
+    {
+      "id": "19",
+      "heading": "Convert to TypeScript",
+      "description": "Migrate Node.js server to TypeScript.",
+      "completed": false,
+      "createdAt": "2026-02-02T13:00:00.000Z"
+    },
+    {
+      "id": "20",
+      "heading": "Prepare for database",
+      "description": "Plan migration from JSON storage to a real database.",
+      "completed": false,
+      "createdAt": "2026-02-02T13:30:00.000Z"
+    },
+    {
+      "id": "1770487310043",
+      "heading": "Hi",
+      "description": "This is the ",
+      "completed": false,
+      "createdAt": "2026-02-07T18:01:50.043Z"
+    },
+    {
+      "id": "1770488045773",
+      "heading": "Hi o",
+      "description": "Huhuhuh Hh ",
+      "completed": false,
+      "createdAt": "2026-02-07T18:14:05.775Z"
+    },
+    {
+      "id": "1770492576958",
+      "heading": "Test",
+      "description": "And this ",
+      "completed": false,
+      "createdAt": "2026-02-07T19:29:36.958Z"
+    },
+    {
+      "id": "1770578552503",
+      "heading": "I valid ",
+      "description": "This is ",
+      "completed": false,
+      "createdAt": "2026-02-08T19:22:32.503Z"
+    },
+    {
+      "id": "25",
+      "heading": "Add pagination support",
+      "description": "Implement pagination logic for todos API.",
+      "completed": false,
+      "createdAt": "2026-02-09T09:00:00.000Z"
+    },
+    {
+      "id": "26",
+      "heading": "Optimize file reads",
+      "description": "Reduce synchronous file system calls.",
+      "completed": false,
+      "createdAt": "2026-02-09T09:30:00.000Z"
+    },
+    {
+      "id": "27",
+      "heading": "Add environment variables",
+      "description": "Move config values like port into environment variables.",
+      "completed": false,
+      "createdAt": "2026-02-09T10:00:00.000Z"
+    },
+    {
+      "id": "28",
+      "heading": "Add logging middleware",
+      "description": "Enhance request logging with status codes.",
+      "completed": true,
+      "createdAt": "2026-02-09T10:30:00.000Z"
+    },
+    {
+      "id": "29",
+      "heading": "Add CORS support",
+      "description": "Enable CORS for frontend integration.",
+      "completed": true,
+      "createdAt": "2026-02-09T11:00:00.000Z"
+    },
+    {
+      "id": "30",
+      "heading": "Add authentication placeholder",
+      "description": "Prepare structure for future auth integration.",
+      "completed": false,
+      "createdAt": "2026-02-09T11:30:00.000Z"
+    },
+    {
+      "id": "31",
+      "heading": "Add unit tests",
+      "description": "Write basic tests for todo endpoints.",
+      "completed": false,
+      "createdAt": "2026-02-09T12:00:00.000Z"
+    },
+    {
+      "id": "32",
+      "heading": "Improve error messages",
+      "description": "Standardize error response format.",
+      "completed": false,
+      "createdAt": "2026-02-09T12:30:00.000Z"
+    },
+    {
+      "id": "33",
+      "heading": "Add API documentation",
+      "description": "Document endpoints using README or Swagger.",
+      "completed": false,
+      "createdAt": "2026-02-09T13:00:00.000Z"
+    },
+    {
+      "id": "34",
+      "heading": "Sort todos by date",
+      "description": "Return todos sorted by createdAt field.",
+      "completed": false,
+      "createdAt": "2026-02-09T13:30:00.000Z"
+    },
+    {
+      "id": "1770718366893",
+      "heading": "10feb",
+      "description": "einstine",
+      "completed": false,
+      "createdAt": "2026-02-10T10:12:46.893Z"
+    },
+    {
+      "id": "1770718370803",
+      "heading": "10feb",
+      "description": "Einstine ",
+      "completed": false,
+      "createdAt": "2026-02-10T10:12:50.803Z"
+    },
+    {
+      "id": "1770718940813",
+      "heading": "11feb",
+      "description": "w",
+      "completed": false,
+      "createdAt": "2026-02-10T10:22:20.813Z"
+    },
+    {
+      "id": "1770718947530",
+      "heading": "11feb",
+      "description": "W ",
+      "completed": false,
+      "createdAt": "2026-02-10T10:22:27.531Z"
+    },
+    {
+      "id": "1770718970140",
+      "heading": "12feb",
+      "description": "W ",
+      "completed": false,
+      "createdAt": "2026-02-10T10:22:50.140Z"
+    },
+    {
+      "id": "1770719200700",
+      "heading": "13feb",
+      "description": "E ",
+      "completed": false,
+      "createdAt": "2026-02-10T10:26:40.700Z"
+    },
+    {
+      "id": "1770719334287",
+      "heading": "14feb",
+      "description": "E ",
+      "completed": false,
+      "createdAt": "2026-02-10T10:28:54.287Z"
+    },
+    {
+      "id": "1770719356974",
+      "heading": "14feb",
+      "description": "E ",
+      "completed": false,
+      "createdAt": "2026-02-10T10:29:16.974Z"
+    },
+    {
+      "id": "1770719371465",
+      "heading": "15feb",
+      "description": "E ",
+      "completed": false,
+      "createdAt": "2026-02-10T10:29:31.465Z"
+    },
+    {
+      "id": "1770719971224",
+      "heading": "12dec",
+      "description": "dil",
+      "completed": false,
+      "createdAt": "2026-02-10T10:39:31.224Z"
+    },
+    {
+      "id": "1770720512978",
+      "heading": "4.28",
+      "description": "w",
+      "completed": false,
+      "createdAt": "2026-02-10T10:48:32.978Z"
+    },
+    {
+      "id": "1770720556432",
+      "heading": "4.19",
+      "description": "W ",
+      "completed": false,
+      "createdAt": "2026-02-10T10:49:16.432Z"
+    }
+  ]
+}

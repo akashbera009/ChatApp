@@ -1,0 +1,732 @@
+{
+  "messages": [
+    {
+      "id": "1708154001000",
+      "text": "Hey everyone 👋",
+      "senderId": "user-1a2b3",
+      "senderName": "Alice",
+      "createdAt": "2026-02-17T10:00:01.000Z"
+    },
+    {
+      "id": "1708154012000",
+      "text": "Hi Alice! How’s it going?",
+      "senderId": "user-4c5d6",
+      "senderName": "Bob",
+      "createdAt": "2026-02-17T10:00:12.000Z"
+    },
+    {
+      "id": "1708154030000",
+      "text": "All good here 😄 Working on the new app.",
+      "senderId": "user-7e8f9",
+      "senderName": "Charlie",
+      "createdAt": "2026-02-17T10:00:30.000Z"
+    },
+    {
+      "id": "1708154065000",
+      "text": "Nice! Is the WebSocket part done?",
+      "senderId": "user-4c5d6",
+      "senderName": "Bob",
+      "createdAt": "2026-02-17T10:01:05.000Z"
+    },
+    {
+      "id": "1708154090000",
+      "text": "Yes 🔥 Real-time and persistent storage both working!",
+      "senderId": "user-7e8f9",
+      "senderName": "Charlie",
+      "createdAt": "2026-02-17T10:01:30.000Z"
+    },
+    {
+      "id": "1708154120000",
+      "text": "Let’s add typing indicator next 🚀",
+      "senderId": "user-1a2b3",
+      "senderName": "Alice",
+      "createdAt": "2026-02-17T10:02:00.000Z"
+    },
+    {
+      "id": "1771408456753",
+      "text": "Ami akash",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T09:54:16.753Z"
+    },
+    {
+      "id": "1771408509950",
+      "text": "hi",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T09:55:09.950Z"
+    },
+    {
+      "id": "1771408595610",
+      "text": "bepar ki ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T09:56:35.610Z"
+    },
+    {
+      "id": "1771410444615",
+      "text": "Ki kori ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T10:27:24.615Z"
+    },
+    {
+      "id": "1771410456988",
+      "text": "ami jani na ",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T10:27:36.988Z"
+    },
+    {
+      "id": "1771411980678",
+      "text": "Plan ki ajker",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T10:53:00.678Z"
+    },
+    {
+      "id": "1771413443173",
+      "text": "gooo",
+      "senderId": "1771411980678",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:17:23.173Z"
+    },
+    {
+      "id": "1771413926158",
+      "text": "lppooo2",
+      "senderId": "1771411980678",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:25:26.158Z"
+    },
+    {
+      "id": "1771414901964",
+      "text": "Ki bolbo",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:41:41.965Z"
+    },
+    {
+      "id": "1771414920287",
+      "text": "Tui Janis ?",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:42:00.287Z"
+    },
+    {
+      "id": "1771414935509",
+      "text": "Ami kichu Jan na re ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:42:15.509Z"
+    },
+    {
+      "id": "1771414991469",
+      "text": "Tuio Janis na amio na ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:43:11.469Z"
+    },
+    {
+      "id": "1771415026269",
+      "text": "Tate amia ki ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:43:46.269Z"
+    },
+    {
+      "id": "1771415057856",
+      "text": "Vul ami korechi ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:44:17.856Z"
+    },
+    {
+      "id": "1771415093106",
+      "text": "Keno like Janis n a",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:44:53.106Z"
+    },
+    {
+      "id": "1771415362799",
+      "text": "Toke am ar kichu bolbona",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:49:22.799Z"
+    },
+    {
+      "id": "1771415380185",
+      "text": "Ekhanei kosto Amar ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:49:40.186Z"
+    },
+    {
+      "id": "1771415387804",
+      "text": "Bal sob",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:49:47.805Z"
+    },
+    {
+      "id": "1771415479743",
+      "text": "maybe no",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:51:19.743Z"
+    },
+    {
+      "id": "1771415488016",
+      "text": "Thik nei ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:51:28.016Z"
+    },
+    {
+      "id": "1771415495637",
+      "text": "const server = http.createServer(app);  const wss = new WebSocket.Server({ server });  //Store connected clients const clients = new Set();",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:51:35.637Z"
+    },
+    {
+      "id": "1771415517854",
+      "text": "Tate Amar ki ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:51:57.854Z"
+    },
+    {
+      "id": "1771415894894",
+      "text": "lppooo2",
+      "senderId": "1771411980678",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T11:58:14.894Z"
+    },
+    {
+      "id": "1771416519007",
+      "text": "maybe",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T12:08:39.007Z"
+    },
+    {
+      "id": "1771416867624",
+      "text": "lppooo2",
+      "senderId": "1771411980678",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T12:14:27.624Z"
+    },
+    {
+      "id": "1771417670215",
+      "text": "case bol",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T12:27:50.216Z"
+    },
+    {
+      "id": "1771417677090",
+      "text": "Kicchui na ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T12:27:57.090Z"
+    },
+    {
+      "id": "1771419511541",
+      "text": "maybe it is true ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T12:58:31.541Z"
+    },
+    {
+      "id": "1771419722612",
+      "text": "hiiiiii",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-18T13:02:02.612Z"
+    },
+    {
+      "id": "1771484941348",
+      "text": "maybe",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T07:09:01.348Z"
+    },
+    {
+      "id": "1771486113204",
+      "text": " Dont I have value ?",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T07:28:33.205Z"
+    },
+    {
+      "id": "1771492256154",
+      "text": "handshake",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T09:10:56.154Z"
+    },
+    {
+      "id": "1771492286101",
+      "text": "handshake2233 ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T09:11:26.101Z"
+    },
+    {
+      "id": "1771493466603",
+      "text": "bolen",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T09:31:06.603Z"
+    },
+    {
+      "id": "1771493490632",
+      "text": "bose achi ",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T09:31:30.632Z"
+    },
+    {
+      "id": "1771494044518",
+      "text": "tarpor bol ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T09:40:44.518Z"
+    },
+    {
+      "id": "1771500323638",
+      "text": "Ki",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:25:23.638Z"
+    },
+    {
+      "id": "1771500447605",
+      "text": "Kirom ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:27:27.605Z"
+    },
+    {
+      "id": "1771500626792",
+      "text": "vutu",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:30:26.792Z"
+    },
+    {
+      "id": "1771500633468",
+      "text": "Ki",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:30:33.468Z"
+    },
+    {
+      "id": "1771500760188",
+      "text": "Chai ok ",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:32:40.188Z"
+    },
+    {
+      "id": "1771500880880",
+      "text": "Cholbe ekhon ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:34:40.880Z"
+    },
+    {
+      "id": "1771500972982",
+      "text": "Fair issue ",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:36:12.982Z"
+    },
+    {
+      "id": "1771501070594",
+      "text": "Function issue",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:37:50.594Z"
+    },
+    {
+      "id": "1771501240740",
+      "text": "Ki bepar ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:40:40.740Z"
+    },
+    {
+      "id": "1771501661438",
+      "text": "Lets try",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:47:41.439Z"
+    },
+    {
+      "id": "1771501747431",
+      "text": "backend",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:49:07.431Z"
+    },
+    {
+      "id": "1771502315491",
+      "text": "no ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T11:58:35.491Z"
+    },
+    {
+      "id": "1771502495282",
+      "text": "Back",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:01:35.282Z"
+    },
+    {
+      "id": "1771502568549",
+      "text": "System",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:02:48.549Z"
+    },
+    {
+      "id": "1771502822764",
+      "text": "id",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:07:02.764Z"
+    },
+    {
+      "id": "1771503277388",
+      "text": "After geini",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:14:37.388Z"
+    },
+    {
+      "id": "1771503395720",
+      "text": "bu",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:16:35.720Z"
+    },
+    {
+      "id": "1771503523368",
+      "text": "Ki",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:18:43.368Z"
+    },
+    {
+      "id": "1771503711153",
+      "text": "Lao laora ",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:21:51.153Z"
+    },
+    {
+      "id": "1771503764285",
+      "text": "kno",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:22:44.285Z"
+    },
+    {
+      "id": "1771503917797",
+      "text": "bs",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:25:17.797Z"
+    },
+    {
+      "id": "1771503963732",
+      "text": "17",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:26:03.732Z"
+    },
+    {
+      "id": "1771504022139",
+      "text": "Nam amar vutu",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:27:02.140Z"
+    },
+    {
+      "id": "1771504081626",
+      "text": "Bolen",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:28:01.627Z"
+    },
+    {
+      "id": "1771504388852",
+      "text": "Ok bal",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:33:08.852Z"
+    },
+    {
+      "id": "1771504437270",
+      "text": "Aches ",
+      "senderId": "1771408982570",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:33:57.270Z"
+    },
+    {
+      "id": "1771504593224",
+      "text": "ok",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:36:33.224Z"
+    },
+    {
+      "id": "1771504809348",
+      "text": "Joto sob",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:40:09.348Z"
+    },
+    {
+      "id": "1771505343349",
+      "text": "maybe pore",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:49:03.349Z"
+    },
+    {
+      "id": "1771505722259",
+      "text": "no",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T12:55:22.259Z"
+    },
+    {
+      "id": "1771520061607",
+      "text": "maybe",
+      "senderId": "1771406213142",
+      "senderName": "User-17714",
+      "createdAt": "2026-02-19T16:54:21.608Z"
+    },
+    {
+      "id": "1771527053235",
+      "text": "Kire ",
+      "senderId": "1771523721813",
+      "senderName": "User-fiW5T",
+      "createdAt": "2026-02-19T18:50:53.235Z"
+    },
+    {
+      "id": "1771527503940",
+      "text": "Image ",
+      "senderId": "1771523717315",
+      "senderName": "User-eEBBM",
+      "createdAt": "2026-02-19T18:58:23.940Z"
+    },
+    {
+      "id": "1771527532195",
+      "text": "Kire ",
+      "senderId": "1771523717315",
+      "senderName": "User-eEBBM",
+      "createdAt": "2026-02-19T18:58:52.195Z"
+    },
+    {
+      "id": "1771527613456",
+      "text": "hi ",
+      "senderId": "1771523721813",
+      "senderName": "User-fiW5T",
+      "createdAt": "2026-02-19T19:00:13.456Z"
+    },
+    {
+      "id": "1771527842715",
+      "text": "New message 12:33",
+      "senderId": "1771523717315",
+      "senderName": "User-eEBBM",
+      "createdAt": "2026-02-19T19:04:02.715Z"
+    },
+    {
+      "id": "1771527975984",
+      "text": "Nes 12: 36",
+      "senderId": "1771523721813",
+      "senderName": "User-fiW5T",
+      "createdAt": "2026-02-19T19:06:15.984Z"
+    },
+    {
+      "id": "1771529130115",
+      "text": "Now 12:55",
+      "senderId": "1771523717315",
+      "senderName": "User-eEBBM",
+      "createdAt": "2026-02-19T19:25:30.116Z"
+    },
+    {
+      "id": "1771529864547",
+      "text": "now 1: 07",
+      "senderId": "1771523721813",
+      "senderName": "User-fiW5T",
+      "createdAt": "2026-02-19T19:37:44.547Z"
+    },
+    {
+      "id": "1771561269029",
+      "text": "Relevance ?",
+      "senderId": "1771523717315",
+      "senderName": "User-eEBBM",
+      "createdAt": "2026-02-20T04:21:09.029Z"
+    },
+    {
+      "id": "1771561279183",
+      "text": "ache ",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T04:21:19.183Z"
+    },
+    {
+      "id": "1771561288531",
+      "text": "Kothai ?",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T04:21:28.531Z"
+    },
+    {
+      "id": "1771561350372",
+      "text": "Dkini a",
+      "senderId": "1771523717315",
+      "senderName": "User-eEBBM",
+      "createdAt": "2026-02-20T04:22:30.373Z"
+    },
+    {
+      "id": "1771561368790",
+      "text": "Kno",
+      "senderId": "1771523717315",
+      "senderName": "User-eEBBM",
+      "createdAt": "2026-02-20T04:22:48.790Z"
+    },
+    {
+      "id": "1771561390904",
+      "text": "u know na buddy",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T04:23:10.904Z"
+    },
+    {
+      "id": "1771561462758",
+      "text": "why",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T04:24:22.758Z"
+    },
+    {
+      "id": "1771561600736",
+      "text": "chal",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T04:26:40.736Z"
+    },
+    {
+      "id": "1771562022332",
+      "text": "Ki",
+      "senderId": "1771561871732",
+      "senderName": "User-ffPIy",
+      "createdAt": "2026-02-20T04:33:42.332Z"
+    },
+    {
+      "id": "1771562031119",
+      "text": "maybe",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T04:33:51.119Z"
+    },
+    {
+      "id": "1771562073548",
+      "text": "Group e aai ",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T04:34:33.548Z"
+    },
+    {
+      "id": "1771562158243",
+      "text": "nop",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T04:35:58.243Z"
+    },
+    {
+      "id": "1771562177057",
+      "text": "Kno",
+      "senderId": "1771561871732",
+      "senderName": "User-ffPIy",
+      "createdAt": "2026-02-20T04:36:17.057Z"
+    },
+    {
+      "id": "1771564662734",
+      "text": "maybe",
+      "senderId": "1771561871732",
+      "senderName": "User-ffPIy",
+      "createdAt": "2026-02-20T05:17:42.734Z"
+    },
+    {
+      "id": "1771565091892",
+      "text": "Whay",
+      "senderId": "1771561871732",
+      "senderName": "User-ffPIy",
+      "createdAt": "2026-02-20T05:24:51.892Z"
+    },
+    {
+      "id": "1771565101350",
+      "text": "Build",
+      "senderId": "1771523717315",
+      "senderName": "User-eEBBM",
+      "createdAt": "2026-02-20T05:25:01.350Z"
+    },
+    {
+      "id": "1771565121257",
+      "text": "maybe mooii",
+      "senderId": "1771561871732",
+      "senderName": "User-ffPIy",
+      "createdAt": "2026-02-20T05:25:21.257Z"
+    },
+    {
+      "id": "1771565157988",
+      "text": "Any issues ",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T05:25:57.988Z"
+    },
+    {
+      "id": "1771565165849",
+      "text": "no",
+      "senderId": "1771561871732",
+      "senderName": "User-ffPIy",
+      "createdAt": "2026-02-20T05:26:05.849Z"
+    },
+    {
+      "id": "1771565286957",
+      "text": "Push notidee",
+      "senderId": "1771561871732",
+      "senderName": "User-ffPIy",
+      "createdAt": "2026-02-20T05:28:06.957Z"
+    },
+    {
+      "id": "1771565319015",
+      "text": "Whay can I fdo ",
+      "senderId": "1771561871732",
+      "senderName": "User-ffPIy",
+      "createdAt": "2026-02-20T05:28:39.015Z"
+    },
+    {
+      "id": "1771566111812",
+      "text": "Bepar khana bolen ",
+      "senderId": "1771561871732",
+      "senderName": "User-ffPIy",
+      "createdAt": "2026-02-20T05:41:51.812Z"
+    },
+    {
+      "id": "1771569526723",
+      "text": "khepa",
+      "senderId": "1771560867923",
+      "senderName": "User-cZ3R1",
+      "createdAt": "2026-02-20T06:38:46.723Z"
+    }
+  ]
+}

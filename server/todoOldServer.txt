@@ -1,0 +1,217 @@
+
+// ------------------------ old apis --------------------------------
+
+// // Get all todos
+// app.get("/todos", (req, res) => {
+//   const data = readData();
+//   res.json(data.todos);
+// });
+
+// // Pagination
+// app.get("/todos/pageNo=:pageNo", (req, res) => {
+//   const pageNo = parseInt(req.params.pageNo, 10) || 1;
+//   const LIMIT = 10;
+
+//   if (pageNo < 1) {
+//     return res.status(400).json({ message: "Invalid page number" });
+//   }
+
+//   const data = readData();
+//   const todos = data.todos;
+
+//   const totalItems = todos.length;
+//   const totalPages = Math.ceil(totalItems / LIMIT);
+
+//   const startIndex = (pageNo - 1) * LIMIT;
+//   const endIndex = startIndex + LIMIT;
+
+//   const paginatedTodos = todos.slice(startIndex, endIndex);
+
+//   res.json({
+//     page: pageNo,
+//     perPage: LIMIT,
+//     totalItems,
+//     totalPages,
+//     hasNextPage: pageNo < totalPages,
+//     hasPrevPage: pageNo > 1,
+//     todos: paginatedTodos,
+//   });
+// });
+
+// // Get single todo
+// app.get("/todos/:id", (req, res) => {
+//   const { id } = req.params;
+//   const data = readData();
+
+//   const todo = data.todos.find((t) => t.id === id);
+
+//   if (!todo) {
+//     return res.status(404).json({ message: "Todo not found" });
+//   }
+
+//   res.json(todo);
+// });
+
+// // Create todo
+// app.post("/todos", (req, res) => {
+//   const { heading, description } = req.body;
+
+//   if (!heading) {
+//     return res.status(400).json({ message: "Heading is required" });
+//   }
+
+//   const data = readData();
+
+//   const newTodo = {
+//     id: Date.now().toString(),
+//     heading,
+//     description,
+//     completed: false,
+//     createdAt: new Date().toISOString(),
+//   };
+
+//   data.todos.push(newTodo);
+//   writeData(data);
+
+//   // 🔥 Broadcast real-time update
+//   broadcast({
+//     type: "TODO_CREATED",
+//     payload: newTodo,
+//   });
+
+//   res.status(201).json(newTodo);
+// });
+
+// // Update todo
+// app.put("/todos/:id", (req, res) => {
+//   const { id } = req.params;
+//   const { heading, completed } = req.body;
+
+//   const data = readData();
+//   const index = data.todos.findIndex((t) => t.id === id);
+
+//   if (index === -1) {
+//     return res.status(404).json({ message: "Todo not found" });
+//   }
+
+//   data.todos[index] = {
+//     ...data.todos[index],
+//     ...(heading !== undefined && { heading }),
+//     ...(completed !== undefined && { completed }),
+//   };
+
+//   writeData(data);
+//   res.json(data.todos[index]);
+// });
+
+// // Delete todo
+// app.delete("/todos/:id", (req, res) => {
+//   const { id } = req.params;
+//   const data = readData();
+
+//   const newTodos = data.todos.filter((t) => t.id !== id);
+
+//   if (newTodos.length === data.todos.length) {
+//     return res.status(404).json({ message: "Todo not found" });
+//   }
+
+//   data.todos = newTodos;
+//   writeData(data);
+
+//   broadcast({
+//     type: "TODO_DELETED",
+//     payload: { id },
+//   });
+
+//   res.status(204).send();
+// });
+
+/* =====================================================
+   WEBSOCKET + DRIVER SIMULATION
+===================================================== */
+
+// Broadcast helper
+// function broadcast(data) {
+//   wss.clients.forEach((client) => {
+//     if (client.readyState === WebSocket.OPEN) {
+//       client.send(JSON.stringify(data));
+//     }
+//   });
+// }
+
+// wss.on("connection", (ws) => {
+//   console.log("📡 Customer connected");
+
+//   let simulationTimeout = null;
+
+//   ws.on("message", (message) => {
+//     try {
+//       const data = JSON.parse(message.toString());
+
+//       if (data.type === "START_TRACKING") {
+//         startSimulation(ws);
+//       }
+//     } catch (err) {
+//       console.log("Invalid message");
+//     }
+//   });
+
+//   ws.on("close", () => {
+//     console.log("❌ Customer disconnected");
+
+//     // Stop simulation when user leaves
+//     if (simulationTimeout) {
+//       clearTimeout(simulationTimeout);
+//     }
+//   });
+
+//   function startSimulation(ws) {
+//     let x = 0;
+//     let y = 0;
+
+//     const SCREEN_WIDTH = 400;
+//     const SCREEN_HEIGHT = 300;
+//     const speed = 5;
+
+//     function getRandomTarget() {
+//       return {
+//         targetX: Math.floor(Math.random() * SCREEN_WIDTH),
+//         targetY: Math.floor(Math.random() * SCREEN_HEIGHT),
+//       };
+//     }
+
+//     let { targetX, targetY } = getRandomTarget();
+
+//     function step() {
+//       if (ws.readyState !== WebSocket.OPEN) return;
+
+//       const dx = targetX - x;
+//       const dy = targetY - y;
+//       const distance = Math.sqrt(dx * dx + dy * dy);
+
+//       if (distance < speed) {
+//         ({ targetX, targetY } = getRandomTarget());
+//       } else {
+//         x += (dx / distance) * speed;
+//         y += (dy / distance) * speed;
+
+//         x = Math.max(0, Math.min(SCREEN_WIDTH, x));
+//         y = Math.max(0, Math.min(SCREEN_HEIGHT, y));
+
+//         ws.send(
+//           JSON.stringify({
+//             type: "LOCATION_UPDATE",
+//             driverId: "fake_driver_123",
+//             x: Math.round(x),
+//             y: Math.round(y),
+//           })
+//         );
+//       }
+
+//       simulationTimeout = setTimeout(step, 1000);
+//     }
+
+//     step();
+//   }
+// });
+
