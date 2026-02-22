@@ -1,4 +1,4 @@
-import notifee, { AndroidBadgeIconType, AndroidImportance } from '@notifee/react-native';
+import notifee, { AndroidBadgeIconType, AndroidImportance, AndroidStyle } from '@notifee/react-native';
 
 // type notofication = 
 type notificationType = {
@@ -25,11 +25,42 @@ export const displayNOtification = async ({ title, body, message }: notification
       body: body || 'Main body content of the notification',
       android: {
         channelId,
+        sound: 'default',
         color: '#af724c',
         smallIcon: 'ic_launcher_foreground',
         largeIcon: 'https://imgs.search.brave.com/u2tjOLnBiYESXy8qC1uF1k7phFV09UOW7uVXDTAyJE0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91eHdp/bmcuY29tL3dwLWNv/bnRlbnQvdGhlbWVz/L3V4d2luZy9kb3du/bG9hZC9icmFuZHMt/YW5kLXNvY2lhbC1t/ZWRpYS9nb29nbGUt/ZmlyZWJhc2UtaWNv/bi5zdmc',
         badgeIconType: AndroidBadgeIconType.SMALL,  // badge 
         importance: AndroidImportance.HIGH,// importance
+        style: {
+          type: AndroidStyle.BIGPICTURE,
+          picture: 'https://imgs.search.brave.com/sIT_rkJ_HDXYstSOy2NQ99Wa_Y1LOuuaouxUEoAuBLA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9ibG9n/Z2VyLmdvb2dsZXVz/ZXJjb250ZW50LmNv/bS9pbWcvYi9SMjl2/WjJ4bC9BVnZYc0Vn/VDlld3p4Yi1tSEpu/STNsQWVGVjVzclgz/NTIwZlVqeFBVZ0FB/VXlZUWZSekNfcTY2/Ukk0TWpfbjBRSkdL/RVlhRFBRZldjbnFy/cjdxQmp0S1FERDFk/d2doUE9OcXdqdGQ4/WGhCczlCdWN5dGpB/ckI5b3hYcWhueG1V/TFNURXRwMEdaZ0hY/bzh3RzFaYXcvczY0/MC1ydy9hbGwtYWJv/dXQtZG9ncy5qcGc',
+        },
+        // style: { type: AndroidStyle.BIGTEXT, text: 'Large volume of text shown in the expanded state lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
+        // style: {
+        //   type: AndroidStyle.INBOX,
+        //   lines: ['First Message', 'Second Message', 'Third Message', 'Forth Message'],
+        // },
+        // style: {
+        //   type: AndroidStyle.MESSAGING,
+        //   person: {
+        //     name: 'John Doe',
+        //     icon: 'https://my-cdn.com/avatars/123.png',
+        //   },
+        //   messages: [
+        //     {
+        //       text: 'Hey, how are you?',
+        //       timestamp: Date.now() - 600000, // 10 minutes ago
+        //     },
+        //     {
+        //       text: 'Great thanks, food later?',
+        //       timestamp: Date.now(), // Now
+        //       person: {
+        //         name: 'Sarah Lane',
+        //         icon: 'https://my-cdn.com/avatars/567.png',
+        //       },
+        //     },
+        //   ],
+        // },
         pressAction: {
           id: 'default',
         },
@@ -55,8 +86,54 @@ export const displayNOtification = async ({ title, body, message }: notification
 
           }
         ],
+        badgeCount: 5, // badge count
       },
+      ios: {
+        attachments: [
+          // {
+          //   // iOS resource
+          //   url: '../assets/images/dog.webp',
+          //   thumbnailHidden: true,
+          // },
+          {
+            // Local file path.
+            url: 'https://player.cloudinary.com/embed/?cloud_name=dilxiy8fa&public_id=steak_video_qng8ej',
+            thumbnailTime: 3, // optional
+          },
+        ],
+        foregroundPresentationOptions: {
+          badge: true,
+          sound: true,
+          banner: true,
+          list: true,
+        },
+        sound: 'hollow.wav',
+        interruptionLevel: 'timeSensitive',
+        categoryId: 'post',
+        summaryArgument: 'John',
+        summaryArgumentCount: 10,
+      }
     });
+    /// ios specific 
+    notifee.setBadgeCount(3)
+    // ios actions 
+    // Once created, a notification can then be displayed using the categoryId identifier on the notification
+    await notifee.setNotificationCategories([
+      {
+        id: 'post',
+        summaryFormat: 'You have %u+ unread messages from %@.',
+        actions: [
+          {
+            id: 'like',
+            title: 'Like Post',
+          },
+          {
+            id: 'dislike',
+            title: 'Dislike Post',
+          },
+        ],
+      },
+    ]);
   } catch (error) {
     console.log(error)
   }

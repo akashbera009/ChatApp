@@ -14,7 +14,7 @@ const BasicNotificaiton = () => {
             {
                 title: 'On Screen Title',
                 body: 'body is : ',
-                message: 'ON screen notificaiotn '
+                message: 'ON screen notificaiotn ',
             }
         )
     }
@@ -42,6 +42,10 @@ const BasicNotificaiton = () => {
                 body: 'Main body Updated ',
                 android: {
                     channelId,
+                    sound: 'hollow',
+                    color: '#af724c',
+                    smallIcon: 'ic_launcher_foreground',
+                    largeIcon: 'https://imgs.search.brave.com/u2tjOLnBiYESXy8qC1uF1k7phFV09UOW7uVXDTAyJE0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91eHdp/bmcuY29tL3dwLWNv/bnRlbnQvdGhlbWVz/L3V4d2luZy9kb3du/bG9hZC9icmFuZHMt/YW5kLXNvY2lhbC1t/ZWRpYS9nb29nbGUt/ZmlyZWJhc2UtaWNv/bi5zdmc',
                     //   smallIcon: '', // optional, defaults to 'ic_launcher'.
                     // pressAction is needed if you want the notification to open the app when pressed
                     pressAction: {

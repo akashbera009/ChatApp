@@ -79,7 +79,7 @@ app.get("/send-notify", async (req, res) => {
           aps: {
             alert: {
               title: "Backend Data Message",
-              body: `This is push ${new Date().toLocaleString()}`
+              body: `This is push Apple ${new Date().toLocaleString()}`
             },
              contentAvailable: true,
             sound: "default"
