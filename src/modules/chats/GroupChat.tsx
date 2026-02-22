@@ -39,49 +39,50 @@ const GroupChat = () => {
     const [isDataFetching, setIsDataFetching] = useState(false)
     // const [pageNo, setPageNo] = useState(1)
     const pageNo = useRef<number>(1)
-    const [limit] = useState(5)
+    const [limit] = useState(20)
 
     const [isConnClose, setIsConnClose] = useState(true)
     const [errorMessage, setErrorMessage] = useState('')
     const ws = useRef<WebSocket | null>(null);
     const reconnectTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
     const shouldReconnect = useRef(true);
+    const lastPageFetched = useRef<number>(1)
+    const onEndReachedCalledDuringMomentum = useRef(true);
 
+    const listRef = useRef<FlatList>(null)
     // API based initial message fetch 
     const fetchMessages = useCallback(async (page = 1) => {
-        // console.log('new page no is ', pageNo?.current);
+        console.log('the page no for which we are fetching is ', pageNo?.current, '\nand the previous page no is ', lastPageFetched?.current);
         if (!currentUser?.userId || isDataFetching) return;
         if (!currentUser?.userId) return
         try {
             setLoading(true)
             setIsDataFetching(true)
-            const response = await fetch(`${serverLink}/messages?page=${page}&limit=${limit}`);
-            const data = await response.json();
-            console.log('raw datat ', data);
-            // console.log('cleitn page no', pageNo?.current);
-            // if (data?.currentPage !== page) {
-            console.log('not same page fetching ', pageNo?.current, ' and ', data?.currentPage);
+            if (page === 1 || page !== lastPageFetched?.current) {
+                const response = await fetch(`${serverLink}/messages?page=${page}&limit=${limit}`);
+                const data = await response.json();
+                lastPageFetched.current = page
 
-            // reverse because FlatList is inverted
-            const mergedData = [...messages, ...data.messages]
-            console.log('merged data ', mergedData);
-            setMessages(prev => [...prev, ...data.messages]);
+                console.log('new  data ', data);
+                console.log('previousDate wich was in state ', messages);
+                const mergedData = [...messages, ...data.messages]
+                console.log('merged data ', mergedData);
 
-            console.log('lets check the state  ', messages);
+                setMessages(prev => [...prev, ...data.messages]);
+                console.log('lets scroll to index ', lastPageFetched?.current * limit - 1);
+            } else {
+                console.log('same page fetched . no merge');
+            }
 
-            // } else {
-            //     console.log('same page fetched . no merge');
-
-            // }
-
-            setLoading(false)
-            setIsDataFetching(false)
-            setErrorMessage('')
         } catch (error) {
             console.log("Error fetching messages:", error);
             setErrorMessage('Network error')
+        } finally {
+            setLoading(false)
+            setIsDataFetching(false)
+            setErrorMessage('')
         }
-    }, [currentUser?.userId, limit])
+    }, [currentUser?.userId, messages])
 
     // initial message load
     useEffect(() => {
@@ -103,10 +104,13 @@ const GroupChat = () => {
         loadMessages();
     }, [currentUser?.userId]);
 
+    // pagination  part 
+    const increasePageNo = () => {
+        pageNo.current = pageNo?.current + 1
+    }
     //  fetch and merge new message 
     const fetchNewMessageAndMerge = () => {
-        // setLimit(prev => prev + 20)  
-        pageNo.current = pageNo?.current + 1
+        increasePageNo()
         fetchMessages(pageNo?.current)
     }
 
@@ -159,12 +163,12 @@ const GroupChat = () => {
             console.log("WS disconnected");
             setIsConnClose(true);
 
-            // if (shouldReconnect.current) {
-            //     console.log("Reconnecting in 2 seconds...");
-            //     reconnectTimeout.current = setTimeout(() => {
-            //         // connectWebSocket();
-            //     }, 2000);
-            // }
+            if (shouldReconnect.current) {
+                console.log("Reconnecting in 2 seconds...");
+                reconnectTimeout.current = setTimeout(() => {
+                    connectWebSocket();
+                }, 2000);
+            }
         };
     };
     useEffect(() => {
@@ -230,7 +234,7 @@ const GroupChat = () => {
 
     // retry if socjket failed 
     const retryConnection = () => {
-        //     fetchMessages()
+        fetchMessages()
     }
 
     // socket based message send 
@@ -302,13 +306,20 @@ const GroupChat = () => {
                 :
                 <FlatList
                     inverted
+                    ref={listRef}
                     data={messages}
                     keyExtractor={(item) => item.id}
                     renderItem={renderItem}
                     contentContainerStyle={{ padding: 10 }}
                     onEndReachedThreshold={.1}
+                    onMomentumScrollBegin={() => {
+                        onEndReachedCalledDuringMomentum.current = false;
+                    }}
                     onEndReached={() => {
-                        fetchNewMessageAndMerge()
+                        if (!onEndReachedCalledDuringMomentum?.current && !isDataFetching) {
+                            fetchNewMessageAndMerge();
+                            onEndReachedCalledDuringMomentum.current = true;
+                        }
                     }}
                     ListEmptyComponent={() => (
                         <View>
@@ -321,6 +332,7 @@ const GroupChat = () => {
                         }
                         </>
                     )}
+                    maintainVisibleContentPosition={{ minIndexForVisible: 1, autoscrollToTopThreshold: 10, }}
                 />
             }
 
