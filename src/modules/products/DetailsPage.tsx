@@ -14,9 +14,43 @@ type Props = NativeStackScreenProps<
     'ProductDetails'
 >;
 
-export default function ProductDetails({ route, navigation }: Props) {
-    const { product } = route.params;
+type Product = {
+    id: string;
+    name: string;
+    price: string;
+    description: string;
+};
 
+const products: Product[] = [
+    {
+        id: '101',
+        name: 'Wireless Headphones',
+        price: '$99',
+        description: 'Noise cancelling over-ear headphones.',
+    },
+    {
+        id: '102',
+        name: 'Smart Watch',
+        price: '$149',
+        description: 'Track fitness and notifications easily.',
+    },
+    {
+        id: '103',
+        name: 'Gaming Mouse',
+        price: '$59',
+        description: 'High precision RGB gaming mouse.',
+    },
+    {
+        id: '104',
+        name: 'Mechanical Keyboard',
+        price: '$129',
+        description: 'Premium tactile mechanical keyboard.',
+    },
+];
+
+export default function ProductDetails({ route, navigation }: Props) {
+    const { productId } = route.params;
+    const product = products.find(p => p.id === productId);
     return (
         <View style={styles.container}>
             {/* HEADER */}
@@ -30,14 +64,14 @@ export default function ProductDetails({ route, navigation }: Props) {
             {/* CONTENT */}
             <View style={styles.content}>
                 <View style={styles.card}>
-                    <Text style={styles.id}>Product ID: {product.id}</Text>
+                    <Text style={styles.id}>Product ID: {product?.id}</Text>
 
-                    <Text style={styles.name}>{product.name}</Text>
+                    <Text style={styles.name}>{product?.name}</Text>
 
-                    <Text style={styles.price}>{product.price}</Text>
+                    <Text style={styles.price}>{product?.price}</Text>
 
                     <Text style={styles.description}>
-                        {product.description}
+                        {product?.description}
                     </Text>
                 </View>
 
@@ -46,7 +80,7 @@ export default function ProductDetails({ route, navigation }: Props) {
                 </TouchableOpacity>
             </View>
             <View style={{ position: 'absolute', bottom: 10, left: 0, width: '100%' }}>
-                <TouchableOpacity style={[styles.button,{backgroundColor : '#ff9b21'}]}
+                <TouchableOpacity style={[styles.button, { backgroundColor: '#ff9b21' }]}
                     onPress={() => navigation.pop()}>
                     <Text style={styles.buttonText}>go back </Text>
                 </TouchableOpacity>

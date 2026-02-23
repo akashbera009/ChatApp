@@ -76,7 +76,7 @@ export const getFCMToken = async (
  * Set up listeners to log incoming FCM notifications/messages
  * (foreground + when opened from a notification)
  */
-export const  setupNotificationListeners = (): (() => void) => {
+export const setupNotificationListeners = (): (() => void) => {
     // 3️⃣ Foreground listener
     const unsubscribeOnMessage = messaging().onMessage(async remoteMessage => {
         console.log('FCM message received in foreground:', remoteMessage);
@@ -84,9 +84,9 @@ export const  setupNotificationListeners = (): (() => void) => {
         if (!notification) {
             console.log('Received DATA-ONLY notificaiton , not any notification-only object ');
         }
-        const data = remoteMessage.data || {};
+        const data = remoteMessage?.data || {};
         const title =
-            notification?.title || (data.title as string) || 'Notification';
+            notification?.title || (data?.title as string) || 'Notification';
         const body =
             notification?.body ||
             (data.body as string) ||
@@ -94,41 +94,51 @@ export const  setupNotificationListeners = (): (() => void) => {
             '';
 
         await ensureAndroidChannel();
-        displayNOtification({ title, body, message: 'Foreground message:' })
+        displayNOtification({ title, body, message: 'Foreground message:', data })
     });
     const unsubscribeOnNotificationOpened = messaging().onNotificationOpenedApp(
         remoteMessage => {
             console.log('Notification opened from background state:', remoteMessage);
-            handleNotificationNavigationFromData(remoteMessage.data);
+            handleNotificationNavigationFromData(remoteMessage?.data);
         },
     );
 
-    //😇 Check if the app was opened by a notification when it was closed
-    messaging().getInitialNotification().then(remoteMessage => {
-        if (remoteMessage) {
-            console.log('Notification opened app from quit state:', remoteMessage);
-            // setInitialOrderFromData(remoteMessage.data);
-        }
-    })
+    //😇 kill state , will navigate work if response payload has notification object ||  Check if the app was opened by a notification when it was killed state  
+    messaging()
+        .getInitialNotification()
+        .then(remoteMessage => {
+            if (remoteMessage) {
+                console.log('Notification opened app from kill state: handeled by FCM messeginh ', remoteMessage);
+                handleNotificationNavigationFromData(remoteMessage.data);
+            }
+        })
         .catch(error => {
             console.error('Error in getInitialNotification:', error);
         });
 
     // ----------------- notifee -----------------
-    // notifee's pwn foreground event listener for handling notification presses in foreground
+    // notifee's pwn foreground event listener for handling notification presses in foreground 
     const unsubscribeNotifeeForeground = notifee.onForegroundEvent(event => {
-        if (event.type === EventType.PRESS) {
+        if (event.type === EventType.PRESS && event?.detail?.notification?.data?.module === 'PRODUCT_NAVIGATION') {
+            console.log('App is opened ,  this will simply navigate to ', event?.detail?.notification?.data?.screen || 'ProductDetails', ' with product id ', event?.detail?.notification?.data?.productId);
+            handleNotificationNavigationFromData(event.detail.notification?.data);
+        } else if (event.type === EventType.PRESS && event?.detail?.notification?.data?.module === 'ALL_PRODUCTS_SCREEN') {
+            console.log('App is opened ,  this will simply navigate to ', event?.detail?.notification?.data?.screen || 'ProductDetails', ' with product id ', event?.detail?.notification?.data?.productId);
             handleNotificationNavigationFromData(event.detail.notification?.data);
         } else if (event.type === EventType.DISMISSED) {
             console.log('User dismissed notification', event.detail.notification);
         }
     });
-    // 😇[notifee] Check if the app was opened by a notification when it was closed
-    notifee.getInitialNotification()
+    // 😇[notifee] kill state data-only getInitialNotification() || Check if the app was opened by a notification when it was killed state 
+    notifee
+        .getInitialNotification()
         .then(initialNotification => {
-            if (initialNotification?.notification?.data) {
-                // setInitialOrderFromData(initialNotification.notification.data);
-                console.log('notifee Initial notification data:', initialNotification.notification.data);
+            if (initialNotification?.notification?.data && initialNotification.notification.data.module === 'PRODUCT_NAVIGATION') {
+                console.log('App is opend from Quit state , and handeled by notifee, # Initial data:', initialNotification?.notification?.data, ' and be navigate to  ', initialNotification?.notification?.data);
+                handleNotificationNavigationFromData(initialNotification.notification.data);
+            } else if (initialNotification?.notification?.data && initialNotification.notification.data.module === 'ALL_PRODUCTS_SCREEN') {
+                console.log('App is opend from Quit state , and handeled by notifee and be navigate to  ', initialNotification?.notification?.data);
+                handleNotificationNavigationFromData(initialNotification.notification.data);
             } else {
                 console.log('notifee Initial notification:', initialNotification);
             }
@@ -149,7 +159,6 @@ export const  setupNotificationListeners = (): (() => void) => {
 
 /// helper functions 
 
-
 const ensureAndroidChannel = async (): Promise<string> => {
     if (Platform.OS === 'android') {
         let channelId = ''
@@ -163,28 +172,20 @@ const ensureAndroidChannel = async (): Promise<string> => {
     return ''
 };
 
-const handleNotificationNavigationFromData = (data?: {
+export const handleNotificationNavigationFromData = (data?: {
     [key: string]: any;
 }) => {
     if (!data) {
         return;
     }
 
-    const moduleName = data.module;
-    if (
-        moduleName === 'ALL_PRODUCTS_SCREEN' ||
-        moduleName === 'PRODUCT_DETAILS_SCREEN'
-    ) {
+    const moduleName = data?.module;
+
+    if (moduleName === 'PRODUCT_NAVIGATION') {
         const productId = data?.productId;
-        // navigate(screenNames.OrderDetailsScreen, { orderId } as any);
+        navigate(data?.screen || 'ProductDetails', { productId });
     } else if (moduleName === 'ALL_PRODUCTS_SCREEN') {
-        navigate('Product');
-    } else if (moduleName === 'PRODUCT_DETAILS_SCREEN') {
-        if (data.productId) {
-            navigate('ProductDetails', { productId: data.productId });
-        } else {
-            console.log('No productId found in notification data');
-        }
+        navigate('ProductPage');
     } else {
         console.log('No navigation action defined for module:', moduleName, "going to home");
         navigate('Home');

@@ -81,7 +81,7 @@ app.get("/send-notify", async (req, res) => {
               title: "Backend Data Message",
               body: `This is push Apple ${new Date().toLocaleString()}`
             },
-             contentAvailable: true,
+            // contentAvailable: true,
             sound: "default"
           }
         }
@@ -102,6 +102,68 @@ app.get("/send-notify", async (req, res) => {
   }
 });
 
+// products notificaiton api 
+app.get("/send-product-notify", async (req, res) => {
+  try {
+    const data = await readUserData();
+    const tokens = data.users?.map(u => u.fcm_token);
+    console.log('tokens for products are ', tokens);
+
+    const message = {
+      tokens,
+      
+      data: {
+        module: "PRODUCT_NAVIGATION",
+        screen: "ProductDetails",
+        productId: "103",
+        title: "New Product 🛍️",
+        body: "Tap to view product 103 details"
+      },
+
+      // 🔥 Required for iOS background data
+      apns: {
+        headers: {
+          "apns-push-type": "alert",
+          "apns-priority": "10"
+        },
+        payload: {
+          aps: {
+            alert: {
+              title: "New Product 🛍️",
+              body: "Tap to view product details",
+              module: "PRODUCT_NAVIGATION",
+              screen: "ProductDetails",
+              productId: "103",
+            },
+            // contentAvailable: true,
+            sound: "default"
+          }
+        }
+      },
+
+      // 🔥 Required for Android background delivery
+      android: {
+        priority: "high"
+      }
+    };
+
+    const response =
+      await admin.messaging().sendEachForMulticast(message);
+
+    console.log("Success:", response.successCount);
+    console.log("Failure:", response.failureCount);
+
+    res.json({
+      success: true,
+      successCount: response.successCount,
+      failureCount: response.failureCount,
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: error.message });
+  }
+});
 
 const { readMessageData, writeMessageData } = require("./messageFileHandler");
 const { saveOrUpdateUser, readUserData } = require("./userFileHandler");

@@ -8,6 +8,7 @@ import {
     FlatList,
 } from 'react-native';
 import { Shimmer } from '../../utils/Shimmer';
+import { serverLink } from '../../utils/common';
 
 type Product = {
     id: string;
@@ -43,13 +44,18 @@ const PRODUCTS: Product[] = [
     },
 ];
 
+const sendProductNotificaton = async() => {
+    await fetch(`${serverLink}/send-product-notify`, {
+        method: 'GET',
+    })
+}
 export default function ProductPage({ navigation }: { navigation: any }) {
     const [isLoading, setIsLoading] = useState(true)
     const renderItem = ({ item }: { item: Product }) => {
         return (
             <TouchableOpacity
                 onPress={() => {
-                    navigation.navigate('ProductDetails', { product: item })
+                    navigation.navigate('ProductDetails', { productId: item.id })
                 }}
                 style={styles.card}>
                 <View style={styles.cardHeader}>
@@ -94,6 +100,12 @@ export default function ProductPage({ navigation }: { navigation: any }) {
                 showsVerticalScrollIndicator={false}
                 ListFooterComponent={ListFooterItem}
             />
+
+            <TouchableOpacity
+                onPress={sendProductNotificaton}
+                style={{ position: 'absolute', bottom: 10, left: 0, width: '100%', backgroundColor: '#5dec5d', padding: 16, borderRadius: 12 }}>
+                <Text style={{ color: '#000', fontWeight: 'bold', textAlign: 'center', fontSize: 18 }}>Send Product Notification</Text>
+            </TouchableOpacity>
         </View>
     );
 }

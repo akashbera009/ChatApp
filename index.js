@@ -10,6 +10,7 @@ import notifee, { AndroidBadgeIconType, AndroidImportance, AndroidStyle, EventTy
 import { navigate } from './src/utils/navigationRef';
 import serverLink from './src/utils/common'
 import { getOrCreateUser } from './src/utils/user';
+import { handleNotificationNavigationFromData } from './src/utils/notificationHandler';
 // firebase purpose 
 messaging().setBackgroundMessageHandler(async remoteMessage => {
     console.log('bakground received message ', remoteMessage);
@@ -27,6 +28,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
     await notifee.displayNotification({
         title,
         body,
+        data: remoteMessage?.data,
         android: {
             channelId,
             sound: 'hollow',
@@ -85,7 +87,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
 });
 
 
-const networkUrl = 'http://192.168.29.240:3000'
+const networkUrl = 'http://192.168.29.64:3000'
 
 
 // notifee's EVENTS 
@@ -146,6 +148,8 @@ notifee.onBackgroundEvent(async ({ type, detail }) => {
             default:
                 break;
         }
+    } else if (type === EventType.PRESS) {
+        console.log('event press , background listener : passing=>  ', detail.notification?.data);
     }
 });
 // app open state 
@@ -207,6 +211,9 @@ notifee.onForegroundEvent(async ({ type, detail }) => {
                 default:
                     break;
             }
+        }
+        else if (type === EventType.PRESS) {
+            console.log('App opened ,and notoficaon was pressed , foreground listener : passing=>  ', detail?.notification);
         }
     } catch (error) {
         console.log('error related to foregorund press event listner', error);

@@ -14,7 +14,7 @@ export const RootNavigator = () => {
         <NavigationContainer ref={navigationRef}>
             <Stack.Navigator screenOptions={{ headerShown: false }}>
                 <Stack.Screen name="Home" component={HomePage} />
-                <Stack.Screen name="Product" component={ProductPage} />
+                <Stack.Screen name="ProductPage" component={ProductPage} />
                 <Stack.Screen name="ProductDetails" component={ProductDetails} />
                 <Stack.Screen name="Login" component={GoogleLoginButton} />
                 <Stack.Screen name="Chats" component={Chats} />

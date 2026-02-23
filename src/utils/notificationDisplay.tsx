@@ -5,8 +5,9 @@ type notificationType = {
   body: string | undefined;
   title: string | undefined;
   message: string;
+  data?: { [key: string]: any };
 }
-export const displayNOtification = async ({ title, body, message }: notificationType) => {
+export const displayNOtification = async ({ title, body, message ,   data }: notificationType) => {
 
   try {
     // Required for iOS
@@ -23,9 +24,10 @@ export const displayNOtification = async ({ title, body, message }: notification
     await notifee.displayNotification({
       title: title || 'Notification Title',
       body: body || 'Main body content of the notification',
+      data, 
       android: {
         channelId,
-        sound: 'default',
+        sound: 'hollow',
         color: '#af724c',
         smallIcon: 'ic_launcher_foreground',
         largeIcon: 'https://imgs.search.brave.com/u2tjOLnBiYESXy8qC1uF1k7phFV09UOW7uVXDTAyJE0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91eHdp/bmcuY29tL3dwLWNv/bnRlbnQvdGhlbWVz/L3V4d2luZy9kb3du/bG9hZC9icmFuZHMt/YW5kLXNvY2lhbC1t/ZWRpYS9nb29nbGUt/ZmlyZWJhc2UtaWNv/bi5zdmc',

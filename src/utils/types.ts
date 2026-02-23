@@ -1,6 +1,6 @@
 export type RootStackParamList = {
   Home: undefined;
-  Product: undefined;
+  ProductPage: undefined;
   Login: undefined
   Chats: undefined
   // ProductDetails: { product: ProductType };
