@@ -5,7 +5,7 @@ import { navigationRef } from '../utils/navigationRef';
 import HomePage from '../components/HomePage';
 import ProductPage from '../modules/products/ProductPage';
 import ProductDetails from '../modules/products/DetailsPage';
-import GoogleLoginButton from '../components/Auth';
+import GoogleLoginButton from '../modules/auth/Auth';
 import Chats from '../modules/chats/Chats';
 export const RootNavigator = () => {
     const Stack = createNativeStackNavigator<RootStackParamList>();

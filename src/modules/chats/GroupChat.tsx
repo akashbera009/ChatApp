@@ -15,6 +15,7 @@ import { serverLink, socketLink } from '../../utils/common';
 import { getOrCreateUser } from '../../utils/user';
 import Images from '../../utils/localImage';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { user } from '../../utils/types';
 interface Message {
     id: string;
     text: string;
@@ -22,12 +23,6 @@ interface Message {
     senderName: string;
     createdAt: string;
 }
-interface user {
-    userId: string,
-    userName: string,
-    fcmToken: string | null
-}
-
 const GroupChat = () => {
     const [currentUser, setCurrentUser] = useState<user | null>(null);
     const [loading, setLoading] = useState(false)

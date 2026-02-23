@@ -13,3 +13,10 @@ export type ProductType = {
   price: string;
   description: string;
 };
+
+export interface user {
+  userId: string,
+  userName: string,
+  fcmToken: string | null,
+  authToken?: string | null
+}

@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { Index } from "../modules/Notifications/Index";
 import ProductPage from "../modules/products/ProductPage";
 import Chats from "../modules/chats/Chats";
-import GoogleLoginButton from "./Auth";
+import GoogleLoginButton from "../modules/auth/Auth";
 import { useEffect, useRef, useState } from "react";
 import Images from "../utils/localImage";
 import Animated, { useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withClamp, withDecay, withTiming } from "react-native-reanimated";
@@ -23,9 +23,9 @@ const HomePage = ({ navigation }: { navigation: any }) => {
         { text: 'Login', image: Images.login, backgroundColor: '#568ee2' },
     ]
     useEffect(() => {
-        setActiveIdx(1)
+        setActiveIdx(4)
         scrollViewRef?.current?.scrollTo({
-            x: 1 * screenWidth,
+            x: 4 * screenWidth,
         })
     }, [])
 
