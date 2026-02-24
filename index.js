@@ -87,7 +87,7 @@ messaging().setBackgroundMessageHandler(async remoteMessage => {
 });
 
 
-const networkUrl = 'http://10.75.18.253:3000'
+const networkUrl = 'http://192.168.29.142:3000'
 
 
 // notifee's EVENTS 

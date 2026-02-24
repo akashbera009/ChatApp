@@ -13,7 +13,8 @@ import { user } from "../../utils/types";
 // google sigin 
 import {
   getAuth, onAuthStateChanged, signInAnonymously,
-  createUserWithEmailAndPassword, signInWithEmailAndPassword
+  createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  FirebaseAuthTypes
 } from '@react-native-firebase/auth';
 import EmailPasswordInput from "./EmailPasswordInput";
 
@@ -23,7 +24,7 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
   const [anynomousLoading, setAnyNomousLoading] = useState<boolean>(false)
 
   const [initializing, setInitializing] = useState(true);
-  const [user, setUser] = useState();
+  const [user, setUser] = useState<FirebaseAuthTypes.User>();
   function handleAuthStateChanged(user: any) {
     setUser(user);
     console.log('user is ', user);
