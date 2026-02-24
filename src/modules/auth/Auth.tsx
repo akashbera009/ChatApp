@@ -17,6 +17,7 @@ import {
   FirebaseAuthTypes
 } from '@react-native-firebase/auth';
 import EmailPasswordInput from "./EmailPasswordInput";
+import { GoogleSiginComponent } from "./GoogleSiginComponent";
 
 const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
   const [isSiginIn, setIsSignIn] = useState(false);
@@ -163,15 +164,7 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
       </KeyboardAvoidingView>
 
       <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-        <TouchableOpacity style={styles.button} activeOpacity={0.8}>
-          <Image
-            source={{
-              uri: "https://developers.google.com/identity/images/g-logo.png",
-            }}
-            style={styles.logo}
-          />
-          <Text style={styles.text}>Continue with Google</Text>
-        </TouchableOpacity>
+          <GoogleSiginComponent/>
       </View>
 
     </View>

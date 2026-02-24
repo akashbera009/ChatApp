@@ -12,7 +12,20 @@
           "package_name": "com.firebaseexample"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "427899124677-v47piah4fa2mcsb9nto0f8m1ege0gt01.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.firebaseexample",
+            "certificate_hash": "d8dbd9ce751337b737f28f6e6a435d9477abf11c"
+          }
+        },
+        {
+          "client_id": "427899124677-0ue4nc9bac6u2ercl4jcr5tpph28c397.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCQHWpOjBDdhHLmCwtihbi0fS3rzBbD7vc"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "427899124677-0ue4nc9bac6u2ercl4jcr5tpph28c397.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "427899124677-8giqjmifd5jhj9occ1e1qtkhfaq1isnn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "co.wanderobe.FirebaseSecondApp"
+              }
+            }
+          ]
         }
       }
     }

@@ -6,6 +6,11 @@ import { RootNavigator } from './src/router/RootNavigator';
 import { getFCMToken, requestNotificationPermission, setupNotificationListeners } from './src/utils/notificationHandler';
 import { Storage, StorageKeys } from './src/utils/storage';
 
+import {
+  GoogleSignin,
+} from '@react-native-google-signin/google-signin';
+
+
 export default function App() {
 
   useEffect(() => {
@@ -42,6 +47,12 @@ export default function App() {
 
     return unsubscribe;
   }, []);
+
+  useEffect(() => {
+    GoogleSignin.configure({
+      webClientId: '427899124677-0ue4nc9bac6u2ercl4jcr5tpph28c397.apps.googleusercontent.com'
+    });
+  }, [])
 
   return (
     <RootNavigator />
