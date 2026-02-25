@@ -3,13 +3,16 @@ import { useEffect } from 'react';
 
 import { RootNavigator } from './src/router/RootNavigator';
 
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { PortalProvider, PortalHost } from '@gorhom/portal';
+
 import { getFCMToken, requestNotificationPermission, setupNotificationListeners } from './src/utils/notificationHandler';
 import { Storage, StorageKeys } from './src/utils/storage';
 
 import {
   GoogleSignin,
 } from '@react-native-google-signin/google-signin';
-
+import { StyleSheet } from 'react-native';
 
 export default function App() {
 
@@ -55,6 +58,17 @@ export default function App() {
   }, [])
 
   return (
-    <RootNavigator />
+    <GestureHandlerRootView style={styles.container}>
+      <PortalProvider>
+        <RootNavigator />
+        <PortalHost name="safe" />
+      </PortalProvider>
+    </GestureHandlerRootView>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+});

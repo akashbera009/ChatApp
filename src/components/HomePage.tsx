@@ -1,6 +1,6 @@
 import { ActivityIndicator, Dimensions, Image, ScrollView, Text, TouchableOpacity } from "react-native";
 import { View } from "react-native";
-import { Index } from "../modules/Notifications/Index";
+import { Index } from "../modules/notifications/Index";
 import ProductPage from "../modules/products/ProductPage";
 import Chats from "../modules/chats/Chats";
 import GoogleLoginButton from "../modules/auth/Auth";
@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import Images from "../utils/localImage";
 import Animated, { useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withClamp, withDecay, withTiming } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import ControlCenter from "../modules/controlCenter/ControlCenter";
 
 const HomePage = ({ navigation }: { navigation: any }) => {
     const { top, bottom } = useSafeAreaInsets()
@@ -19,13 +20,13 @@ const HomePage = ({ navigation }: { navigation: any }) => {
         { text: 'Products', image: Images.Products, backgroundColor: '#1e203a', },
         { text: 'Notificaiton', image: Images.Notification, backgroundColor: '#3a1e1e' },
         { text: 'Chats', image: Images.chat, backgroundColor: '#016e63' },
-        { text: 'others', image: Images.send, backgroundColor: '#a59fd0' },
+        { text: 'Control Center', image: Images.send, backgroundColor: '#035f24' },
         { text: 'Login', image: Images.login, backgroundColor: '#568ee2' },
     ]
     useEffect(() => {
-        setActiveIdx(4)
+        setActiveIdx(3)
         scrollViewRef?.current?.scrollTo({
-            x: 4 * screenWidth,
+            x: 3 * screenWidth,
         })
     }, [])
 
@@ -108,7 +109,7 @@ const HomePage = ({ navigation }: { navigation: any }) => {
                     </View>
 
                     <View style={{ width: screenWidth }}>
-                        <Text>nothing page</Text>
+                        <ControlCenter/>
                     </View>
 
                     <View style={{ width: screenWidth }}>

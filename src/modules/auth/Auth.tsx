@@ -9,7 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
-import { user } from "../../utils/types";
+import { RootStackParamList, user } from "../../utils/types";
 // google sigin 
 import {
   getAuth, onAuthStateChanged, signInAnonymously,
@@ -18,8 +18,12 @@ import {
 } from '@react-native-firebase/auth';
 import EmailPasswordInput from "./EmailPasswordInput";
 import { GoogleSiginComponent } from "./GoogleSiginComponent";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 
-const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
+type GoogleButtonScreenPropType = {
+  navigation: NativeStackNavigationProp<RootStackParamList>
+}
+const GoogleLoginButton = ({ navigation }: GoogleButtonScreenPropType) => {
   const [isSiginIn, setIsSignIn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [anynomousLoading, setAnyNomousLoading] = useState<boolean>(false)
@@ -101,7 +105,7 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
       setIsLoading(false)
     }
   }
-  
+
   return (
     <View style={styles.container}>
       <KeyboardAvoidingView
@@ -164,7 +168,7 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
       </KeyboardAvoidingView>
 
       <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-          <GoogleSiginComponent/>
+        <GoogleSiginComponent />
       </View>
 
     </View>
