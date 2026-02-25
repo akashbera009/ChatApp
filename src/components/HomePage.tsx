@@ -1,9 +1,9 @@
 import { ActivityIndicator, Dimensions, Image, ScrollView, Text, TouchableOpacity } from "react-native";
 import { View } from "react-native";
-import { Index } from "../modules/Notifications/Index";
+import NotificationIndex from "../modules/notifications/Index";
 import ProductPage from "../modules/products/ProductPage";
 import Chats from "../modules/chats/Chats";
-import GoogleLoginButton from "../modules/auth/Auth";
+import Auth from "../modules/auth/Auth";
 import { useEffect, useRef, useState } from "react";
 import Images from "../utils/localImage";
 import Animated, { useAnimatedScrollHandler, useAnimatedStyle, useSharedValue, withClamp, withDecay, withTiming } from "react-native-reanimated";
@@ -23,9 +23,9 @@ const HomePage = ({ navigation }: { navigation: any }) => {
         { text: 'Login', image: Images.login, backgroundColor: '#568ee2' },
     ]
     useEffect(() => {
-        setActiveIdx(4)
+        setActiveIdx(0)
         scrollViewRef?.current?.scrollTo({
-            x: 4 * screenWidth,
+            x: 0 * screenWidth,
         })
     }, [])
 
@@ -67,7 +67,7 @@ const HomePage = ({ navigation }: { navigation: any }) => {
             <View style={{ flex: 1, backgroundColor: '#f3d6d6' }}>
                 <View style={{
                     flexDirection: 'row', justifyContent: 'space-between',
-                    height: 50 + top, paddingTop: top- 20,
+                    height: 50 + top, paddingTop: top - 20,
                     backgroundColor: pages[activeIdx].backgroundColor
                 }}>
                     <Text style={{ color: '#ffffff', fontSize: 20, marginVertical: 'auto', marginLeft: 20, fontWeight: 900 }}>
@@ -93,7 +93,7 @@ const HomePage = ({ navigation }: { navigation: any }) => {
 
                     <View style={{ width: screenWidth }}>
                         <ScrollView>
-                            <Index />
+                            <NotificationIndex />
                         </ScrollView>
                     </View>
 
@@ -112,7 +112,7 @@ const HomePage = ({ navigation }: { navigation: any }) => {
                     </View>
 
                     <View style={{ width: screenWidth }}>
-                        <GoogleLoginButton navigation={navigation} />
+                        < Auth navigation={navigation} />
                     </View>
 
                 </Animated.ScrollView>

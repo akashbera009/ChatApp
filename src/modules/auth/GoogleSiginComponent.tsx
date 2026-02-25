@@ -5,21 +5,6 @@ import { Image, StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 
 export const GoogleSiginComponent = () => {
-    // async function onGoogleButtonPress() {
-    //     // Check if device supports Google Play
-    //     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
-
-    //     // Get user info
-    //     const { idToken } = await GoogleSignin.signIn();
-    //     console.log('idToken ' , idToken);
-
-    //     // Create Firebase credential
-    //     const googleCredential = auth.GoogleAuthProvider.credential(idToken);
-    //     console.log('googleCredential  ' , googleCredential );
-
-    //     // Sign in to Firebase
-    //     return auth().signInWithCredential(googleCredential);
-    // }
     async function onGoogleButtonPress() {
         await GoogleSignin.hasPlayServices();
 

@@ -204,6 +204,17 @@ app.get("/messages", (req, res) => {
   });
 });
 
+// all chats at once 
+app.get("/all-messages", (req, res) => {
+  const data = readMessageData();
+
+  const messages = data.messages || [];
+
+  res.json({ 
+    messages: messages.reverse(), // newest first (optional)
+  });
+});
+
 
 // chat api  
 app.post("/message", async (req, res) => {

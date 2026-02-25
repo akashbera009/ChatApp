@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { Shimmer } from '../../utils/Shimmer';
 import { serverLink } from '../../utils/common';
+import { FlatListExample } from './FlatListExample';
 
 type Product = {
     id: string;
@@ -44,7 +45,7 @@ const PRODUCTS: Product[] = [
     },
 ];
 
-const sendProductNotificaton = async() => {
+const sendProductNotificaton = async () => {
     await fetch(`${serverLink}/send-product-notify`, {
         method: 'GET',
     })
@@ -85,12 +86,22 @@ export default function ProductPage({ navigation }: { navigation: any }) {
                     </View>
                 )
                 }
+
             </>
         )
     }
+    const [count, setCount] = useState(0)
+    const increase = () => {
+        setCount(prev => prev + 1);
+    };
+
+    const decrease = () => {
+        setCount(prev => prev - 1);
+    };
+
     return (
         <View style={{ flex: 1, backgroundColor: '#f4f6fa' }}>
-
+            <FlatListExample />
             {/* PRODUCT LIST */}
             <FlatList
                 data={PRODUCTS}
@@ -100,10 +111,22 @@ export default function ProductPage({ navigation }: { navigation: any }) {
                 showsVerticalScrollIndicator={false}
                 ListFooterComponent={ListFooterItem}
             />
+            <View style={styles.container}>
 
+                <View style={styles.buttonsRow}>
+                    <TouchableOpacity style={styles.button} onPress={decrease}>
+                        <Text style={styles.buttonText}>-</Text>
+                    </TouchableOpacity>
+                <Text style={styles.count}>{count}</Text>
+
+                    <TouchableOpacity style={styles.button} onPress={increase}>
+                        <Text style={styles.buttonText}>+</Text>
+                    </TouchableOpacity>
+                </View>
+            </View>
             <TouchableOpacity
                 onPress={sendProductNotificaton}
-                style={{ position: 'absolute', bottom: 10, left: 0, width: '100%', backgroundColor: '#5dec5d', padding: 16, borderRadius: 12 }}>
+                style={{ position: 'absolute', bottom: 0, left: 0, width: '100%', backgroundColor: '#5dec5d', padding: 10, borderRadius: 12 }}>
                 <Text style={{ color: '#000', fontWeight: 'bold', textAlign: 'center', fontSize: 18 }}>Send Product Notification</Text>
             </TouchableOpacity>
         </View>
@@ -111,6 +134,36 @@ export default function ProductPage({ navigation }: { navigation: any }) {
 }
 
 const styles = StyleSheet.create({
+    container: {
+        position : 'absolute',
+        bottom : 30 , 
+        left : 0 , 
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: 20,
+        backgroundColor: '#ddf4ef',
+        width : '100%'
+    },
+    count: {
+        fontSize: 30,
+        fontWeight: 'bold',
+        marginBottom: 10,
+    },
+    buttonsRow: {
+        flexDirection: 'row',
+        gap: 20,
+    },
+    button: {
+        backgroundColor: '#007AFF',
+        paddingVertical: 10,
+        paddingHorizontal: 18,
+        borderRadius: 8,
+    },
+    buttonText: {
+        color: '#fff',
+        fontSize: 20,
+        fontWeight: 'bold',
+    },
     header: {
         height: 100,
         flexDirection: 'row',

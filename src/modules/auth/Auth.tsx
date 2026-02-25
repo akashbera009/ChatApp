@@ -9,7 +9,6 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
-import { user } from "../../utils/types";
 // google sigin 
 import {
   getAuth, onAuthStateChanged, signInAnonymously,
@@ -19,7 +18,7 @@ import {
 import EmailPasswordInput from "./EmailPasswordInput";
 import { GoogleSiginComponent } from "./GoogleSiginComponent";
 
-const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
+const Auth = ({ navigation }: { navigation: any }) => {
   const [isSiginIn, setIsSignIn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [anynomousLoading, setAnyNomousLoading] = useState<boolean>(false)
@@ -101,7 +100,7 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
       setIsLoading(false)
     }
   }
-  
+
   return (
     <View style={styles.container}>
       <KeyboardAvoidingView
@@ -109,9 +108,14 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
         style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
 
         <View style={{ backgroundColor: '#097d7f', padding: 20, borderRadius: 10, marginBottom: 20, justifyContent: 'center', alignItems: 'center' }}>
+          {user?.photoURL &&
+            <Image source={{ uri: user?.photoURL }}
+              style={styles.profilePic} />
+          }
+          <Text style={styles.statusText}> {user?.displayName ?? ''}</Text>
           <Text style={styles.statusText}>currentAuth Status : {user?.email ? 'Authenticated' : 'Not Authenticated'}</Text>
-          <Text style={styles.currentUserText}>currentUser {user?.email || '"none"'} </Text>
-          <Text style={styles.currentUserText}>with AuthToken {user?.uid || '"No AuthToken"'}</Text>
+          <Text style={styles.currentUserText}>email:  {user?.email || '"none"'} </Text>
+          <Text style={styles.currentUserText}>with uid : {user?.uid || '"No uid"'}</Text>
           <TouchableOpacity style={[{ justifyContent: 'center', alignItems: 'center', flexDirection: 'row', backgroundColor: '#f3f3f3', padding: 8, margin: 8, borderRadius: 5 }]} activeOpacity={0.8}
             onPress={singOutFunction}>
             <Image
@@ -164,14 +168,14 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
       </KeyboardAvoidingView>
 
       <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-          <GoogleSiginComponent/>
+        <GoogleSiginComponent />
       </View>
 
     </View>
   );
 };
 
-export default GoogleLoginButton;
+export default Auth;
 
 const styles = StyleSheet.create({
   container: {
@@ -203,6 +207,11 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: "500",
     color: "#3C4043",
+  },
+  profilePic: {
+    height: 50,
+    width: 50,
+    borderRadius: 50
   },
   statusText: {
     fontSize: 16,
