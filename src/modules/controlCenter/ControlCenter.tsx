@@ -22,11 +22,11 @@ const ControlCenter: React.FC = () => {
       <TouchableOpacity style={styles.button} onPress={handelOpen}>
         <Text style={styles.text}>Open Control Center</Text>
       </TouchableOpacity>
-      {/* <Portal hostName='safe'> */}
+      <Portal hostName='safe'>
       {isSheetOpen &&
         <ControlCenterBottomSheet onClose={handleClose} />
       }
-      {/* </Portal> */}
+      </Portal>
     </View>
   );
 };

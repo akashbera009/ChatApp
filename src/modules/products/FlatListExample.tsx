@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, FlatList, Text, View } from "react-native";
 import { serverLink } from "../../utils/common";
+import { useFocusEffect } from "@react-navigation/native";
 
 type renderItemType = {
     createdAt: string;
@@ -11,21 +12,18 @@ type renderItemType = {
 }
 export const FlatListExample = React.memo(() => {
     const [data, setData] = useState<renderItemType[]>([])
-    useEffect(() => {
-        const fetchAllMessage = async () => {
-            fetch(`${serverLink}/all-messages`, {
-                method: 'GET',
-            }).then(res =>
-                res.json()
-            ).then(data => {
-                setData(data?.messages)
-            }).catch(e =>
-                console.error(e)
-            )
+    const fetchAllMessage = useCallback(async () => {
+        try {
+            const res = await fetch(`${serverLink}/all-messages`);
+            const data = await res.json();
+            setData(data?.messages);
+        } catch (e) {
+            console.error(e);
         }
+    }, []);
+    useEffect(() => {
         fetchAllMessage()
-    }, [])
-
+    }, [fetchAllMessage])
     console.log('flatlist got rendered ')
 
     const renderItem = ({ item }: { item: renderItemType }) => {
@@ -51,7 +49,7 @@ export const FlatListExample = React.memo(() => {
                 data={data}
                 keyExtractor={item => item?.id}
                 renderItem={renderItem}
-                
+
                 initialNumToRender={1}
                 removeClippedSubviews={true}
                 maxToRenderPerBatch={1}

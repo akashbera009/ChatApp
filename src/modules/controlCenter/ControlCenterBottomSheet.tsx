@@ -22,7 +22,7 @@ const ControlCenterBottomSheet = ({ onClose }: ControlCenterBottomSheetPropType)
     }, [onClose])
 
     return (
-        <GestureHandlerRootView style={styles.container}>
+        <>
             <View style={StyleSheet.absoluteFill}>
                 <Pressable style={styles.overlay} onPress={handleSheetClose} />
             </View>
@@ -34,9 +34,10 @@ const ControlCenterBottomSheet = ({ onClose }: ControlCenterBottomSheetPropType)
                 <BottomSheetView style={styles.contentContainer}>
                     <Text>Awesome 🎉</Text>
                     <Text>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Illo commodi quo cumque animi, molestias ut recusandae, aperiam non quibusdam obcaecati aspernatur vel tempore cum eos, reprehenderit ea veniam in. Ipsum omnis fugiat nemo explicabo eligendi esse atque rerum! Reiciendis, ullam? Laudantium sit corporis sed perferendis. Repellendus a quos delectus aliquid deleniti omnis tempora reiciendis officiis tempore, quidem obcaecati, nesciunt nihil minima ea temporibus ratione esse aperiam dignissimos eveniet facere dolor est in alias nulla. Quas quidem esse voluptatem porro. Quos autem omnis modi odio esse expedita, qui voluptatem, animi aliquid error suscipit molestias quidem hic est ab numquam illo aliquam.</Text>
+                    <Text>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Illo commodi quo cumque animi, molestias ut recusandae, aperiam non quibusdam obcaecati aspernatur vel tempore cum eos, reprehenderit ea veniam in. Ipsum omnis fugiat nemo explicabo eligendi esse atque rerum! Reiciendis, ullam? Laudantium sit corporis sed perferendis. Repellendus a quos delectus aliquid deleniti omnis tempora reiciendis officiis tempore, quidem obcaecati, nesciunt nihil minima ea temporibus ratione esse aperiam dignissimos eveniet facere dolor est in alias nulla. Quas quidem esse voluptatem porro. Quos autem omnis modi odio esse expedita, qui voluptatem, animi aliquid error suscipit molestias quidem hic est ab numquam illo aliquam.</Text>
                 </BottomSheetView>
             </BottomSheet>
-        </GestureHandlerRootView>
+        </>
     );
 };
 
