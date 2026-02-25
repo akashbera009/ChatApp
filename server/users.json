@@ -1,11 +1,6 @@
 {
   "users": [
     {
-      "userId": "1771674775439",
-      "userName": "User-f-kP1",
-      "fcm_token": "f-kP1P83Q0alc6E8O3Vqoi:APA91bGv_SjUv7jUD5q6u1ZAxJmx6aeA7jxHerT6-eed6jKbkMb1NCdClQPYeZx0ZbNWNvynBgx_gzqjdVKAPn8r7xlQU5QbxFdEeFgmwCFWr0-Ezz8aUkE"
-    },
-    {
       "userId": "1771674756256",
       "userName": "User-fZOke",
       "fcm_token": "fZOke6oXk0IHhYH9FP_5A8:APA91bHOo7nk1jbn-fsSJ215YAWadMIB66a3o8PllSl2uuF0bZzkbDOwISD05IgN2ZXClsrS1koM6FCDDjRxeQLm9xZUBRpqLM6cACWu1iL0TsCEKE-aJDs"

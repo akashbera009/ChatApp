@@ -23,9 +23,9 @@ const ControlCenter: React.FC = () => {
         <Text style={styles.text}>Open Control Center</Text>
       </TouchableOpacity>
       <Portal hostName='safe'>
-      {isSheetOpen &&
-        <ControlCenterBottomSheet onClose={handleClose} />
-      }
+        {isSheetOpen &&
+          <ControlCenterBottomSheet onClose={handleClose} />
+        }
       </Portal>
     </View>
   );

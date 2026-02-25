@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   TouchableOpacity,
   Text,
@@ -9,7 +9,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from "react-native";
-import { user } from "../../utils/types";
+import { RootStackParamList } from "../../utils/types";
 // google sigin 
 import {
   getAuth, onAuthStateChanged, signInAnonymously,
@@ -19,14 +19,22 @@ import {
 import EmailPasswordInput from "./EmailPasswordInput";
 import { GoogleSiginComponent } from "./GoogleSiginComponent";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-
-const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
+import { Portal } from "@gorhom/portal";
+import LoginBottomSheet from "./LoginBottomSheet";
+import BottomSheet from "@gorhom/bottom-sheet";
+type AuthScreenProps = {
+  navigation: NativeStackNavigationProp<RootStackParamList>
+}
+const Auth = ({ navigation }: AuthScreenProps) => {
   const [isSiginIn, setIsSignIn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [anynomousLoading, setAnyNomousLoading] = useState<boolean>(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
 
   const [initializing, setInitializing] = useState(true);
   const [user, setUser] = useState<FirebaseAuthTypes.User>();
+  const authBottomSheetRef = useRef<BottomSheet>(null);
+
   function handleAuthStateChanged(user: any) {
     setUser(user);
     console.log('user is ', user);
@@ -103,10 +111,14 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
     }
   }
 
+  const closeAuthModal = () => {
+    setIsModalOpen(false)
+  }
   return (
     <View style={styles.container}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+      {/* <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'} */}
+      <View
         style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
 
         <View style={{ backgroundColor: '#097d7f', padding: 20, borderRadius: 10, marginBottom: 20, justifyContent: 'center', alignItems: 'center' }}>
@@ -130,7 +142,31 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
           </TouchableOpacity>
         </View>
 
+        <TouchableOpacity activeOpacity={0.8}
+          style={styles.button}
+          onPress={() => setIsModalOpen(prev => !prev)}>
+          <Text style={[styles.text, { color: '#0180cf' }]}>
+            {isModalOpen ? 'Close' : 'Login using email pass'}
+          </Text>
+        </TouchableOpacity>
 
+        <Portal hostName="safe">
+          {isModalOpen &&
+            <LoginBottomSheet
+              handleCloseModal={closeAuthModal}
+              setIsSignIn={setIsSignIn}
+              isSiginIn={isSiginIn}
+              isLoading={isLoading}
+              authBottomSheetRef={authBottomSheetRef}
+              onSubmitEmailPassword={onSubmitEmailPassword}
+              onSubmitEmailPasswordSignIn={onSubmitEmailPasswordSignIn}
+            />
+          }
+        </Portal>
+      </View>
+      {/* </KeyboardAvoidingView> */}
+
+      <View style={{ justifyContent: 'center', alignItems: 'center' }}>
         <TouchableOpacity style={styles.button} activeOpacity={0.8}
           onPress={signInAnonymouslyFunction}>
           {!anynomousLoading ?
@@ -146,30 +182,6 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
             : <ActivityIndicator />
           }
         </TouchableOpacity>
-
-        <View style={{ backgroundColor: '#bcf4a95e', marginHorizontal: 16, borderRadius: 8, marginTop: 20, width: '90%', justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={{ fontWeight: 'bold', color: '#f74c13' }}>{isSiginIn ? 'Sign Up' : 'Sign In'}</Text>
-          {isSiginIn ?
-            <EmailPasswordInput
-              onSubmit={onSubmitEmailPassword}
-              buttonText={isSiginIn ? 'Sign Up' : 'Sign In'}
-              isLaoding={isLoading}
-            />
-            :
-            <EmailPasswordInput
-              onSubmit={onSubmitEmailPasswordSignIn}
-              buttonText={isSiginIn ? 'Sign Up' : 'Sign In'}
-              isLaoding={isLoading}
-            />
-          }
-          <TouchableOpacity activeOpacity={0.8}
-            onPress={() => setIsSignIn(prev => !prev)}>
-            <Text style={[styles.text, { color: '#0180cf' }]}>{isSiginIn ? 'dont have account ? sign Up' : 'have account ? Login'} </Text>
-          </TouchableOpacity>
-        </View>
-      </KeyboardAvoidingView>
-
-      <View style={{ justifyContent: 'center', alignItems: 'center' }}>
         <GoogleSiginComponent />
       </View>
 
@@ -177,7 +189,7 @@ const GoogleLoginButton = ({ navigation }: { navigation: any }) => {
   );
 };
 
-export default GoogleLoginButton;
+export default Auth;
 
 const styles = StyleSheet.create({
   container: {

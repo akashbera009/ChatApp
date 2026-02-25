@@ -33,7 +33,7 @@ const EmailPasswordInput: React.FC<EmailPasswordInputProps> = ({ onSubmit, butto
                 onPress={() => onSubmit(email, password)}
             >
                 {isLaoding ?
-                    <ActivityIndicator size='small' color="#ffffff"/>
+                    <ActivityIndicator size='small' color="#ffffff" />
                     :
                     <Text style={styles.buttonText}>{buttonText}</Text>
                 }
@@ -57,8 +57,14 @@ const styles = StyleSheet.create({
         paddingVertical: 10,
         marginBottom: 10,
         backgroundColor: '#fff',
+        shadowColor: '#000000',
+        shadowOpacity: .7,
+        shadowRadius: 10,
+        shadowOffset: { width: 0, height: 4 },
+        elevation : 10 
     },
     button: {
+        marginTop : 16, 
         backgroundColor: '#097d7f',
         paddingVertical: 12,
         borderRadius: 8,

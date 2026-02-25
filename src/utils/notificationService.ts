@@ -28,6 +28,7 @@ export const registerFirebaseBackgroundHandler = (): void => {
     async (remoteMessage: FirebaseMessagingTypes.RemoteMessage) => {
       const title: string = remoteMessage?.data?.title as string ?? '';
       const body: string = remoteMessage?.data?.body as string ?? '';
+console.log('registration done ');
 
       const channelId = await notifee.createChannel({
         id: 'default2',

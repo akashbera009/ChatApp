@@ -62,8 +62,8 @@ app.get("/mark-read", (req, res) => {
 app.get("/send-notify", async (req, res) => {
   try {
     const message = {
-      // token: "f-kP1P83Q0alc6E8O3Vqoi:APA91bGv_SjUv7jUD5q6u1ZAxJmx6aeA7jxHerT6-eed6jKbkMb1NCdClQPYeZx0ZbNWNvynBgx_gzqjdVKAPn8r7xlQU5QbxFdEeFgmwCFWr0-Ezz8aUkE",
-      token: "fZOke6oXk0IHhYH9FP_5A8:APA91bHOo7nk1jbn-fsSJ215YAWadMIB66a3o8PllSl2uuF0bZzkbDOwISD05IgN2ZXClsrS1koM6FCDDjRxeQLm9xZUBRpqLM6cACWu1iL0TsCEKE-aJDs",
+      token: "cqCRHQM9RLuncBC9k9q9aM:APA91bE9JHyhejFW54YUl5NIW0R0KJqZ4MzXi2Z6VYN2byFY3955WZC8_qr7G_Jrd0WB4s5xOfD8WIKtQ_jpVyAY6_whw-l-wUjW4znIgzdRD2Bt7klW2aQ",
+      // token: "fZOke6oXk0IHhYH9FP_5A8:APA91bHOo7nk1jbn-fsSJ215YAWadMIB66a3o8PllSl2uuF0bZzkbDOwISD05IgN2ZXClsrS1koM6FCDDjRxeQLm9xZUBRpqLM6cACWu1iL0TsCEKE-aJDs",
 
       data: {
         title: `Backend Data Message`,
