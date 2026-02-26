@@ -22,6 +22,7 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Portal } from "@gorhom/portal";
 import LoginBottomSheet from "./LoginBottomSheet";
 import BottomSheet from "@gorhom/bottom-sheet";
+import Index from "../analyticsExp/Index";
 type AuthScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList>
 }
@@ -118,6 +119,7 @@ const Auth = ({ navigation }: AuthScreenProps) => {
     <View style={styles.container}>
       {/* <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'} */}
+      <Index />
       <View
         style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
 

@@ -1,6 +1,6 @@
 import { ActivityIndicator, Dimensions, Image, ScrollView, Text, TouchableOpacity } from "react-native";
 import { View } from "react-native";
-import NotificationIndex from "../modules/notifications/Index";
+import NotificationIndex from "../modules/notifications/NotificationIndex";
 import ProductPage from "../modules/products/ProductPage";
 import Chats from "../modules/chats/Chats";
 import Auth from "../modules/auth/Auth";
@@ -65,7 +65,7 @@ const HomePage = ({ navigation }: { navigation: any }) => {
     });
     return (
         <View style={{ flex: 1, backgroundColor: '#ffffff' }}>
-            <View style={{ flex: 1, backgroundColor: '#f3d6d6' }}>
+            <View style={{ flex: 1, backgroundColor: '#ffffff' }}>
                 <View style={{
                     flexDirection: 'row', justifyContent: 'space-between',
                     height: 50 + top, paddingTop: top - 20,
