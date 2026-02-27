@@ -23,6 +23,7 @@ import { Portal } from "@gorhom/portal";
 import LoginBottomSheet from "./LoginBottomSheet";
 import BottomSheet from "@gorhom/bottom-sheet";
 import Index from "../analyticsExp/Index";
+import AppleLoginButton from "./AppleLoginButton";
 type AuthScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList>
 }
@@ -120,9 +121,9 @@ const Auth = ({ navigation }: AuthScreenProps) => {
       {/* <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'} */}
       <Index />
+      <AppleLoginButton />
       <View
         style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-
         <View style={{ backgroundColor: '#097d7f', padding: 20, borderRadius: 10, marginBottom: 20, justifyContent: 'center', alignItems: 'center' }}>
           {user?.photoURL &&
             <Image source={{ uri: user?.photoURL }}
@@ -184,6 +185,7 @@ const Auth = ({ navigation }: AuthScreenProps) => {
             : <ActivityIndicator />
           }
         </TouchableOpacity>
+
         <GoogleSiginComponent />
       </View>
 

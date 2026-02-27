@@ -3,6 +3,7 @@ import { useCallback, useEffect } from 'react';
 import { Button, Text, TouchableOpacity, View } from 'react-native';
 import { logButtonPress } from '../../utils/analytics';
 
+
 export default function Index() {
     const getAppInstanceId = useCallback(async () => {
         const appInstanceId = await analytics().getAppInstanceId()
@@ -10,6 +11,7 @@ export default function Index() {
     }, [])
     useEffect(() => {
         getAppInstanceId()
+        console.log("__DEV__", __DEV__);
     }, [])
     const buttonPress = () => {
 
