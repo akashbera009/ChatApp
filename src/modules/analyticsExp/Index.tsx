@@ -12,13 +12,17 @@ export default function Index() {
         getAppInstanceId()
     }, [])
     const buttonPress = () => {
-        logButtonPress('button_clicked_2','LoginScreen')
+
     }
     return (
         <View>
             <Text>Analytics</Text>
-            <TouchableOpacity onPress={buttonPress}>
-                <Text>Press Button</Text>
+            <TouchableOpacity
+                style={{ backgroundColor: '#f3c7c7', padding: 10, justifyContent: 'center', alignItems: 'center' }}
+                onPress={() => {
+                    logButtonPress('button_clicked_2', 'LoginScreen')
+                }}>
+                <Text>login screen , button_click_2 </Text>
             </TouchableOpacity>
             <Button
                 title="Add To Basket"
@@ -32,7 +36,7 @@ export default function Index() {
                 }
             />
             <Button
-                title="Press me"
+                title="selcet Content , clothing"
                 // Logs in the firebase analytics console as "select_content" event
                 // only accepts the two object properties which accept strings.
                 onPress={async () =>
