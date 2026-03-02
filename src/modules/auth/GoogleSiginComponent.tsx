@@ -6,21 +6,26 @@ import { Image, StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 export const GoogleSiginComponent = () => {
     async function onGoogleButtonPress() {
-        await GoogleSignin.hasPlayServices();
+        try {
+            await GoogleSignin.hasPlayServices();
 
-        const userInfo = await GoogleSignin.signIn();
-        console.log('FULL USER INFO:', userInfo);
+            const userInfo = await GoogleSignin.signIn();
+            console.log('FULL USER INFO:', userInfo);
 
-        const authInstance = getAuth();
-        const tokens = await GoogleSignin.getTokens();
-        console.log('TOKENS:', tokens);
+            const authInstance = getAuth();
+            const tokens = await GoogleSignin.getTokens();
+            console.log('TOKENS:', tokens);
 
-        // Create Firebase credential
-        const googleCredential = GoogleAuthProvider.credential(tokens?.idToken);
-        console.log('googleCredential  ', googleCredential);
+            // Create Firebase credential
+            const googleCredential = GoogleAuthProvider.credential(tokens?.idToken);
+            console.log('googleCredential  ', googleCredential);
 
-        // Sign in to Firebase
-        return signInWithCredential(authInstance , googleCredential);
+            // Sign in to Firebase
+            return signInWithCredential(authInstance, googleCredential);
+        } catch (error) {
+             throw new Error('auth error ');
+            return null 
+        }
     }
     return (
         <TouchableOpacity style={styles.button} activeOpacity={0.8}

@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
+  ImageBackground,
 } from "react-native";
 import { RootStackParamList } from "../../utils/types";
 // google sigin 
@@ -24,6 +25,9 @@ import LoginBottomSheet from "./LoginBottomSheet";
 import BottomSheet from "@gorhom/bottom-sheet";
 import Index from "../analyticsExp/Index";
 import AppleLoginButton from "./AppleLoginButton";
+import FacebookSigninButton from "./FacebookSigninButton";
+import AuthStatus from "./AuthStatus";
+import LoginMethodsBottomSheet from "./LoginMethodsBottomSheet";
 type AuthScreenProps = {
   navigation: NativeStackNavigationProp<RootStackParamList>
 }
@@ -32,6 +36,7 @@ const Auth = ({ navigation }: AuthScreenProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [anynomousLoading, setAnyNomousLoading] = useState<boolean>(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [isLoginMethodsOpen, setIsLoginMethodsOpen] = useState(false)
 
   const [initializing, setInitializing] = useState(true);
   const [user, setUser] = useState<FirebaseAuthTypes.User>();
@@ -116,79 +121,66 @@ const Auth = ({ navigation }: AuthScreenProps) => {
   const closeAuthModal = () => {
     setIsModalOpen(false)
   }
+  const closeLoginMethodsBottomSheet = () => {
+    setIsLoginMethodsOpen(false)
+  }
   return (
     <View style={styles.container}>
       {/* <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'} */}
-      <Index />
-      <AppleLoginButton />
-      <View
-        style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-        <View style={{ backgroundColor: '#097d7f', padding: 20, borderRadius: 10, marginBottom: 20, justifyContent: 'center', alignItems: 'center' }}>
-          {user?.photoURL &&
-            <Image source={{ uri: user?.photoURL }}
-              style={styles.profilePic} />
+      {/* <Index /> */}
+      <ImageBackground
+        source={{ uri: 'https://imgs.search.brave.com/sN3vieww4Xgsb01rnSNp17kakQeHm5dCcrgnLeQiXus/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9zdGF0/aWMudmVjdGVlenku/Y29tL3N5c3RlbS9y/ZXNvdXJjZXMvdGh1/bWJuYWlscy8wMDcv/MjE1LzYzNi9zbWFs/bC9tb2Rlcm4tYWJz/dHJhY3QtZGFyay1i/YWNrZ3JvdW5kLXdp/dGgtZ29sZC1saW5l/LWNvbXBvc2l0aW9u/LXZlY3Rvci5qcGc' }}
+        style={{ flex: 1 }}
+      >
+        <View
+          style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+          {user &&
+            <AuthStatus user={user} singOutFunction={singOutFunction} />
           }
-          <Text style={styles.statusText}> {user?.displayName ?? ''}</Text>
-          <Text style={styles.statusText}>currentAuth Status : {user?.email ? 'Authenticated' : 'Not Authenticated'}</Text>
-          <Text style={styles.currentUserText}>email:  {user?.email || '"none"'} </Text>
-          <Text style={styles.currentUserText}>with uid : {user?.uid || '"No uid"'}</Text>
-          <TouchableOpacity style={[{ justifyContent: 'center', alignItems: 'center', flexDirection: 'row', backgroundColor: '#f3f3f3', padding: 8, margin: 8, borderRadius: 5 }]} activeOpacity={0.8}
-            onPress={singOutFunction}>
-            <Image
-              source={{
-                uri: "https://imgs.search.brave.com/Ndiql-xB1-NjzAGZHTRGetvz_rzm-Hlke_zjWglpntM/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4t/aWNvbnMtcG5nLmZs/YXRpY29uLmNvbS8x/MjgvMTI4Ni8xMjg2/OTA3LnBuZw",
-              }}
-              style={styles.logo}
-            />
-            <Text style={[styles.text, { color: '#fe0505aa' }]}>singOut </Text>
+          <TouchableOpacity activeOpacity={0.8}
+            style={styles.button}
+            onPress={() => setIsModalOpen(prev => !prev)}>
+            <Text style={[styles.text, { color: '#0180cf' }]}>
+              {isModalOpen ? 'Close' : 'Login using email pass'}
+            </Text>
           </TouchableOpacity>
-        </View>
 
-        <TouchableOpacity activeOpacity={0.8}
-          style={styles.button}
-          onPress={() => setIsModalOpen(prev => !prev)}>
-          <Text style={[styles.text, { color: '#0180cf' }]}>
-            {isModalOpen ? 'Close' : 'Login using email pass'}
-          </Text>
-        </TouchableOpacity>
+          {/* login methods */}
+          <TouchableOpacity activeOpacity={0.8}
+            style={styles.button}
+            onPress={() => setIsLoginMethodsOpen(prev => !prev)}>
+            <Text style={[styles.text, { color: '#0180cf' }]}>
+              {isLoginMethodsOpen ? 'close sheet' : 'Open login methids '}
+            </Text>
+          </TouchableOpacity>
+
+          <Portal hostName="safe">
+            {isModalOpen &&
+              <LoginBottomSheet
+                handleCloseModal={closeAuthModal}
+                setIsSignIn={setIsSignIn}
+                isSiginIn={isSiginIn}
+                isLoading={isLoading}
+                authBottomSheetRef={authBottomSheetRef}
+                onSubmitEmailPassword={onSubmitEmailPassword}
+                onSubmitEmailPasswordSignIn={onSubmitEmailPasswordSignIn}
+              />
+            }
+          </Portal>
+        </View>
+        {/* </KeyboardAvoidingView> */}
 
         <Portal hostName="safe">
-          {isModalOpen &&
-            <LoginBottomSheet
-              handleCloseModal={closeAuthModal}
-              setIsSignIn={setIsSignIn}
-              isSiginIn={isSiginIn}
-              isLoading={isLoading}
-              authBottomSheetRef={authBottomSheetRef}
-              onSubmitEmailPassword={onSubmitEmailPassword}
-              onSubmitEmailPasswordSignIn={onSubmitEmailPasswordSignIn}
+          {isLoginMethodsOpen && (
+            <LoginMethodsBottomSheet
+              anynomousLoading={anynomousLoading}
+              signInAnonymouslyFunction={signInAnonymouslyFunction}
+              onClose={closeLoginMethodsBottomSheet}
             />
-          }
+          )}
         </Portal>
-      </View>
-      {/* </KeyboardAvoidingView> */}
-
-      <View style={{ justifyContent: 'center', alignItems: 'center' }}>
-        <TouchableOpacity style={styles.button} activeOpacity={0.8}
-          onPress={signInAnonymouslyFunction}>
-          {!anynomousLoading ?
-            <>
-              <Image
-                source={{
-                  uri: "https://imgs.search.brave.com/KCEO3OoyvAdnmKK0FHN3gP18tpvwgkDTpKFw8-7hD8Q/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tLm1l/ZGlhLWFtYXpvbi5j/b20vaW1hZ2VzL0kv/NzF6VEUwdTJpWEwu/anBn",
-                }}
-                style={styles.logo}
-              />
-              <Text style={styles.text}>signin Anonymous</Text>
-            </>
-            : <ActivityIndicator />
-          }
-        </TouchableOpacity>
-
-        <GoogleSiginComponent />
-      </View>
-
+      </ImageBackground>
     </View>
   );
 };
@@ -215,6 +207,7 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
+    marginBottom : 10 
   },
   logo: {
     width: 20,
@@ -226,19 +219,5 @@ const styles = StyleSheet.create({
     fontWeight: "500",
     color: "#3C4043",
   },
-  profilePic: {
-    height: 50,
-    width: 50,
-    borderRadius: 50
-  },
-  statusText: {
-    fontSize: 16,
-    color: '#b8fca0',
-    marginBottom: 10,
-    fontWeight: 900
-  },
-  currentUserText: {
-    fontSize: 14,
-    color: '#ffffff',
-  },
+
 });

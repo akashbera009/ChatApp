@@ -1,0 +1,68 @@
+
+import React from 'react';
+import { Button, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FacebookAuthProvider, getAuth, signInWithCredential } from '@react-native-firebase/auth';
+import { LoginManager, AccessToken } from 'react-native-fbsdk-next';
+
+async function onFacebookButtonPress() {
+    // Attempt login with permissions
+    // const result = await LoginManager.logInWithPermissions(['public_profile', 'email']);
+    const result = { isCancelled: false }
+    if (result.isCancelled) {
+        throw 'User cancelled the login process';
+    }
+
+    // Once signed in, get the users AccessToken
+    const data = await AccessToken.getCurrentAccessToken();
+
+    if (!data) {
+        throw 'Something went wrong obtaining access token';
+    }
+
+    // Create a Firebase credential with the AccessToken
+    const facebookCredential = FacebookAuthProvider.credential(data.accessToken);
+
+    // Sign-in the user with the credential
+    return signInWithCredential(getAuth(), facebookCredential);
+}
+
+export default function FacebookSigninButton() {
+    return (
+        <TouchableOpacity
+            onPress={() => onFacebookButtonPress().then(() => console.log('Signed in with Facebook!'))}
+            style={styles.button}
+        >
+            <Image
+                source={{ uri: 'https://imgs.search.brave.com/A3zbd7gzW9Y0D6oJxSW83MKoi0cK3c0QEJdmMSA0K2A/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy90/aHVtYi9iL2I5LzIw/MjNfRmFjZWJvb2tf/aWNvbi5zdmcvMjUw/cHgtMjAyM19GYWNl/Ym9va19pY29uLnN2/Zy5wbmc' }}
+                height={20} width={20}
+                style={{ margin: 8 }}
+            />
+            <Text style={styles.text}>Sign in with Facebook</Text>
+        </TouchableOpacity>
+    );
+}
+
+const styles = StyleSheet.create({
+    text: {
+        fontSize: 16,
+        fontWeight: "500",
+        color: "#3C4043",
+    },
+    button: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: "#FFFFFF",
+        borderRadius: 8,
+        paddingVertical: 12,
+        paddingHorizontal: 16,
+        width: "90%",
+        borderWidth: 1,
+        borderColor: "#DADCE0",
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 3,
+    },
+})
