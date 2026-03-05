@@ -35,6 +35,12 @@
 		<dict>
 			<key>CFBundleTypeRole</key>
 			<string>None</string>
+			<key>CFBundleURLName</key>
+			<string>facebook</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fb888967997228143</string>
+			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
@@ -73,6 +79,25 @@
 		<string>UIInterfaceOrientationPortrait</string>
 		<string>UIInterfaceOrientationPortraitUpsideDown</string>
 	</array>
+	
+	<key>FacebookAppID</key>
+	<string>888967997228143</string>
+
+	<key>FacebookClientToken</key>
+	<string>2330e44e0ae432a5829cb33145e2e65e</string>
+
+	<key>FacebookDisplayName</key>
+	<string>firebaseExample</string>
+
+	<key>FacebookAutoLogAppEventsEnabled</key>
+	<true/>
+	
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fbapi</string>
+		<string>fb-messenger-share-api</string>
+	</array>
+
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
 </dict>

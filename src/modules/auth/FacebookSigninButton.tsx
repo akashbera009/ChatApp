@@ -1,31 +1,63 @@
 
 import React from 'react';
-import { Button, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Button, Image, Platform, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { FacebookAuthProvider, getAuth, signInWithCredential } from '@react-native-firebase/auth';
 
-import { LoginManager, AccessToken } from 'react-native-fbsdk-next';
+import { LoginManager, AccessToken, AuthenticationToken } from 'react-native-fbsdk-next';
+
+import { sha256 } from 'react-native-sha256';
 
 export default function FacebookSigninButton() {
 
     const facebookLogin = async () => {
-        const result = await LoginManager.logInWithPermissions(['public_profile', 'email']);
-        console.log(result);
-        if (result.isCancelled) {
-            throw 'User cancelled the login process';
+        if (Platform.OS === 'ios') {
+            const nonce = '123456';
+            const nonceSha256 = await sha256(nonce);
+            const result = await LoginManager.logInWithPermissions(
+                ['public_profile', 'email'],
+                'limited',
+                nonceSha256,
+            );
+
+            if (result.isCancelled) {
+                throw 'User cancelled the login process';
+            }
+            // Once signed in, get the users AuthenticationToken
+            const data = await AuthenticationToken.getAuthenticationTokenIOS();
+
+            if (!data) {
+                throw 'Something went wrong obtaining authentication token';
+            }
+
+            // Create a Firebase credential with the AuthenticationToken
+            // and the nonce (Firebase will validates the hash against the nonce)
+            const facebookCredential = FacebookAuthProvider.credential(data.authenticationToken, nonce);
+
+            // Sign-in the user with the credential
+            return signInWithCredential(getAuth(), facebookCredential);
+            
+        } else {
+            const result = await LoginManager.logInWithPermissions(['public_profile', 'email']);
+            console.log(result);
+            if (result.isCancelled) {
+                throw 'User cancelled the login process';
+            }
+
+            // Once signed in, get the users AccessToken
+            const data = await AccessToken.getCurrentAccessToken();
+            console.log('data', data);
+
+            if (!data) {
+                throw 'Something went wrong obtaining access token';
+            }
+
+            // Create a Firebase credential with the AccessToken
+            const facebookCredential = FacebookAuthProvider.credential(data.accessToken);
+            console.log('facebookCredential ', facebookCredential);
+
+            // Sign-in the user with the credential
+            return signInWithCredential(getAuth(), facebookCredential);
         }
-
-        // Once signed in, get the users AccessToken
-        const data = await AccessToken.getCurrentAccessToken();
-
-        if (!data) {
-            throw 'Something went wrong obtaining access token';
-        }
-
-        // Create a Firebase credential with the AccessToken
-        const facebookCredential = FacebookAuthProvider.credential(data.accessToken);
-
-        // Sign-in the user with the credential
-        return signInWithCredential(getAuth(), facebookCredential);
     };
     return (
         <TouchableOpacity
