@@ -16,6 +16,8 @@ import {
 } from '@react-native-google-signin/google-signin';
 import { StyleSheet } from 'react-native';
 import { navigationRef } from './src/utils/navigationRef';
+// import { Provider } from 'react-redux';
+// import store from './src/store/index';
 
 export default function App() {
 
@@ -71,10 +73,12 @@ export default function App() {
 
   return (
     <GestureHandlerRootView style={styles.container}>
-      <PortalProvider>
-        <RootNavigator />
-        <PortalHost name="safe" />
-      </PortalProvider>
+      {/* <Provider store={store}> */}
+        <PortalProvider>
+          <RootNavigator />
+          <PortalHost name="safe" />
+        </PortalProvider>
+      {/* </Provider> */}
     </GestureHandlerRootView>
   );
 }
