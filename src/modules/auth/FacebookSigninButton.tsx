@@ -1,18 +1,21 @@
 
 import React from 'react';
-import { Button, Image, Platform, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { Image, Platform, StyleSheet, Text, TouchableOpacity } from 'react-native';
 import { FacebookAuthProvider, getAuth, signInWithCredential } from '@react-native-firebase/auth';
 
 import { LoginManager, AccessToken, AuthenticationToken } from 'react-native-fbsdk-next';
 
-import { sha256 } from 'react-native-sha256';
+// import { sha256 } from 'react-native-sha256';
+import SHA256 from "crypto-js/sha256";
 
 export default function FacebookSigninButton() {
 
     const facebookLogin = async () => {
+        LoginManager.logOut()
         if (Platform.OS === 'ios') {
-            const nonce = '123456';
-            const nonceSha256 = await sha256(nonce);
+
+           const nonce = Math.random().toString(36).substring(2);
+            const nonceSha256 = await SHA256(nonce).toString();
             const result = await LoginManager.logInWithPermissions(
                 ['public_profile', 'email'],
                 'limited',
@@ -35,7 +38,7 @@ export default function FacebookSigninButton() {
 
             // Sign-in the user with the credential
             return signInWithCredential(getAuth(), facebookCredential);
-            
+
         } else {
             const result = await LoginManager.logInWithPermissions(['public_profile', 'email']);
             console.log(result);
