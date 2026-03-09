@@ -24,9 +24,9 @@ const HomePage = ({ navigation }: { navigation: any }) => {
         { text: 'Login', image: Images.login, backgroundColor: '#568ee2' },
     ]
     useEffect(() => {
-        setActiveIdx(4)
+        setActiveIdx(3)
         scrollViewRef?.current?.scrollTo({
-            x: 4 * screenWidth,
+            x: 3 * screenWidth,
         })
     }, [])
 

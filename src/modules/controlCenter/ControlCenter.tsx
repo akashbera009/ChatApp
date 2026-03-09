@@ -1,12 +1,8 @@
 import React, { useState } from 'react';
 import {
-  TouchableOpacity,
-  Text,
   StyleSheet,
   View,
 } from 'react-native';
-import ControlCenterBottomSheet from './ControlCenterBottomSheet';
-import { Portal } from '@gorhom/portal'
 import KeyboardPlayground from './KeyboardPlayground';
 import PaperComponent from './PaperComponent';
 

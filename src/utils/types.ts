@@ -3,6 +3,7 @@ export type RootStackParamList = {
   ProductPage: undefined;
   Login: undefined
   Chats: undefined
+  TextEditor: undefined
   // ProductDetails: { product: ProductType };
   ProductDetails: { productId: string };
 };
