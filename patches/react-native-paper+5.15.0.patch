@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-native-paper/src/components/Button/Button.tsx b/node_modules/react-native-paper/src/components/Button/Button.tsx
+index 2e4d2cf..ac0fe3b 100644
+--- a/node_modules/react-native-paper/src/components/Button/Button.tsx
++++ b/node_modules/react-native-paper/src/components/Button/Button.tsx
+@@ -180,7 +180,7 @@ const Button = (
+   {
+     disabled,
+     compact,
+-    mode = 'text',
++    mode = 'contained',
+     dark,
+     loading,
+     icon,
