@@ -1,13 +1,15 @@
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, TouchableOpacity, View,TouchableWithoutFeedback, Modal } from 'react-native'
 import React, { useEffect, useRef, useState } from 'react'
-import { RichEditor, RichToolbar } from "react-native-pell-rich-editor";
+import { actions, RichEditor, RichToolbar } from "react-native-pell-rich-editor";
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { RootStackParamList } from '../../utils/types';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
-import { Button, Modal } from 'react-native-paper';
+import { Button } from 'react-native-paper';
 import WebView from 'react-native-webview';
+
+import FontFamilyStylesheet from './stylesheet.js';
 
 type MainStackNavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
@@ -19,19 +21,54 @@ const RichTextEditor = () => {
     const [modalOpen, setModalOpen] = useState(false)
     const { top, bottom } = useSafeAreaInsets()
     const navigation = useNavigation<MainStackNavigationProp>()
- 
+
+    const fontFamily = 'Lexend-Thin';
+    const initialCSSText = { initialCSSText: `${FontFamilyStylesheet}`, contentCSSText: `font-family: ${fontFamily}` }
+    const previewHTML = `
+        <html>
+        <head>
+        <meta name="viewport" content="width=device-width, initial-scale=2, maximum-scale=1, user-scalable=no">
+        <style>
+        body{
+        margin:0;
+        padding:0;
+        font-family:${fontFamily};
+        }
+        img{
+        max-width:100%;
+        height:auto;
+        }
+        </style>
+        </head>
+        <body>
+        ${textContent}
+        </body>
+        </html>
+        `;
     useEffect(() => {
         const timer = setTimeout(() => {
             // textEditorRef?.current?.command(`document.body.style.backgroundColor = "yellow";`);
             textEditorRef?.current?.setContentHTML('<P>set by refs </P>')
             textEditorRef?.current?.insertImage(
-                'https://imgs.search.brave.com/jVFBSCsWLVIm0V_8EDl9hAXC4cnGgQ34Djm_UIm_EZU/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90NC5m/dGNkbi5uZXQvanBn/LzA2LzI0LzY5LzM3/LzM2MF9GXzYyNDY5/Mzc3Ml9OYUczUEU3/U1JBcUhBU3VJVGg3/QWVFNWU1MnE0Z0VQ/eS5qcGc',
+                'https://imgs.search.brave.com/qpspu6L5TgjAcWpuRlVyjeauapqfn9YLjXYJbpWsFSk/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly91cGxv/YWQud2lraW1lZGlh/Lm9yZy93aWtpcGVk/aWEvY29tbW9ucy90/aHVtYi9mL2Y2L0Z1/bGxfY3ljbGVfb2Zf/YV9TdW5zZXRfb25f/dGhlX2hpZ2hfcGxh/aW5zX29mX3RoZV9N/b2phdmVfRGVzZXJ0/LmpwZy8xMjgwcHgt/RnVsbF9jeWNsZV9v/Zl9hX1N1bnNldF9v/bl90aGVfaGlnaF9w/bGFpbnNfb2ZfdGhl/X01vamF2ZV9EZXNl/cnQuanBn',
                 "width:100%; height:200px; border-radius:10px;"
             )
             textEditorRef?.current?.insertLink('google', 'https://google.com')
             textEditorRef?.current?.insertText('inserted text ')
+            textEditorRef?.current?.insertHTML('<h1>insertHTML<h1>')
+
+            textEditorRef?.current?.blurContentEditor()
+            textEditorRef?.current?.registerToolbar((e) => {
+                console.log('register toolbar ,', e);
+            })
         }, 2000);
-        return () => clearTimeout(timer)
+        const timer2 = setTimeout(() => {
+            textEditorRef?.current?.focusContentEditor()
+        }, 4000);
+        return () => {
+            clearTimeout(timer)
+            clearTimeout(timer2)
+        }
     }, [])
 
     const sendMessageFromEditor = () => {
@@ -39,11 +76,13 @@ const RichTextEditor = () => {
       window.ReactNativeWebView.postMessage("Hello from the editor!");
     `);
         console.log('message sent ');
-        setIsEditing(prev=> !prev )
+        setIsEditing(prev => !prev)
     };
     const changeColor = () => {
         textEditorRef.current?.commandDOM(`document.body.style.color = "red";`);
     };
+
+
 
     return (
         <View style={{ flex: 1 }}>
@@ -63,88 +102,146 @@ const RichTextEditor = () => {
             <Button onPress={sendMessageFromEditor}>
                 <Text>sendMessageFromEditor</Text>
             </Button>
-            <RichEditor
-                ref={textEditorRef}
-                style={{ flex: 1 }}
-                // initialContentHTML="<p>Write something</p>"
-                // html ='<h1>Hello world boys</h1>'
-                placeholder='placeholder text '
-                initialFocus={true}
-                disabled={isEditing}
-                enterKeyHint={'next'}
-                editorStyle={{
-                    color: '#091cad',
-                    backgroundColor: '#d8fbc97c',
-                    placeholderColor: '#198fde66',
-                    cssText: 'css text ',
-                    initialCSSText: 'initial css text',
-                    contentCSSText: `font-size: 18px;color: #333;line-height: 36px;`,
-                    // cssText:`body {background: #fafafa;}`
-                }}
-                onChange={(e) => {
-                    setTextContent(e)
-                }}
-                onHeightChange={(e) => {
-                    console.log('height changed ', e);
-                }}
-                onMessage={(event) => {
-                    console.log(event);
-                }}
-                useContainer={false}
-                initialHeight={200}
-                pasteAsPlainText={false}
+            <WebView>
+                <RichEditor
+                    ref={textEditorRef}
+                    style={{ flex: 1 }}
+                    // initialContentHTML="<p>Write something</p>"
+                    // html ='<h1>Hello world boys</h1>'
+                    placeholder='placeholder text '
+                    initialFocus={true}
+                    disabled={isEditing}
+                    editorInitializedCallback={() => console.log('intializaed ')}
+                    enterKeyHint={'next'}
+                    editorStyle={
+                        {
+                            color: '#091cad',
+                            backgroundColor: '#d8fbc97c',
+                            placeholderColor: '#198fde66',
+                            cssText: 'css text ',
+                            initialCSSText: `${FontFamilyStylesheet}`,
+                            contentCSSText: `font-family: ${fontFamily}`,
+                            // cssText:`body {background: #fafafa;}`
+                        }
+                    }
+                    onChange={(e) => {
+                        setTextContent(e)
+                    }}
+                    onHeightChange={(e) => {
+                        console.log('height changed ', e);
+                    }}
+                    onMessage={(event) => {
+                        console.log(event);
+                    }}
+                    useContainer={false}
+                    initialHeight={200}
+                    pasteAsPlainText={false}
 
-                onPaste={(e) => {
-                    console.log('pasted item', e);
-                }}
-                onKeyUp={(e) => {
-                    console.log('onkeyup', e);
-                }}
-                onInput={(e) => {
-                    console.log('onInput', e);
-                }}
-                onFocus={() => {
-                    console.log('onFocus');
-                }}
-                onBlur={() => {
-                    console.log('onBlur');
-                }}
-                onLink={(e) => {
-                    console.log('onLink click', e);
-                }}
-                onCursorPosition={(scrollY) => {
-                    console.log('onCursorPosition', scrollY);
-                }}
+                    onPaste={(e) => {
+                        console.log('pasted item', e);
+                    }}
+                    onKeyUp={(e) => {
+                        console.log('onkeyup', e);
+                    }}
+                    onInput={(e) => {
+                        console.log('onInput', e);
+                    }}
+                    onFocus={() => {
+                        console.log('onFocus');
+                    }}
+                    onBlur={() => {
+                        console.log('onBlur');
+                    }}
+                    onLink={(e) => {
+                        console.log('onLink click', e);
+                    }}
+                    onCursorPosition={(scrollY) => {
+                        console.log('onCursorPosition', scrollY);
+                    }}
 
-            />
+                />
+            </WebView>
             <KeyboardAvoidingView
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+                style={{ marginBottom: 18 }}
             >
                 <Button
                     onPress={() => setModalOpen(true)}>
                     <Text>view edits</Text>
                 </Button>
+
                 <RichToolbar
-                    editor={textEditorRef}
+                    // editor={textEditorRef}
+                    getEditor={() => textEditorRef.current}
+                    actions={[
+                        actions.keyboard,
+                        actions.setBold,
+                        actions.setItalic,
+                        actions.insertBulletsList,
+                        actions.insertOrderedList,
+                        actions.insertLink,
+                        actions.setStrikethrough,
+                        actions.setUnderline,
+                        actions.removeFormat,
+                        actions.insertImage,
+                        actions.insertVideo,
+                        actions.checkboxList,
+                        actions.undo,
+                        actions.redo
+                    ]}
+                    onPressAddImage={() => { }}
+                    onInsertLink={() => {
+                        console.log('liink adding request received');
+                    }}
+                    disabled={isEditing}
+
+                    iconSize={30}
+
+                    iconTint='#e28a8a'
+                    selectedIconTint='#0dda4b'
+
+                    selectedButtonStyle={{
+                        borderColor: '#000000',
+                        borderWidth: 1,
+                    }}
+                    unselectedButtonStyle={{
+                        borderColor: '#cf1818',
+                        borderWidth: 1,
+                    }}
+                // actions={['bold', 'italic']}
+                // renderAction={(action: any) => {
+                //     return (
+                //         <Text>{action}</Text>
+                //     )
+                // }}
+                // iconMap={{
+                //     bold: () => <Text>B</Text>,
+                //     italic: () => <Text>I</Text>,
+                // }}
+
                 />
+
             </KeyboardAvoidingView>
             <Modal
                 visible={modalOpen}
-                onDismiss={() => setModalOpen(false)}
-                style={{ justifyContent: 'center', alignItems: 'center' }}
+                animationType='slide'
+                transparent={true}
+                onRequestClose={() => setModalOpen(false)}
             >
-                <View style={{
-                    height: '90%', width: 320, backgroundColor: '#ffff',
-                    borderRadius: 16, overflow: 'hidden',
-                    padding: 16
-                }}>
-                    <WebView
-                        source={{
-                            html: textContent
-                        }}
-                        scalesPageToFit
-                    />
-                </View>
+                <TouchableWithoutFeedback onPress={() => setModalOpen(false)}>
+                    <View style={styles.modalContainer}>
+                        <TouchableWithoutFeedback>
+                            <View style={styles.modalContent}>
+                                <WebView
+                                    originWhitelist={['*']}
+                                    source={{ html: previewHTML }}
+                                    style={{ flex: 1 }}
+                                    scalesPageToFit
+                                />
+                            </View>
+                        </TouchableWithoutFeedback>
+                    </View>
+                </TouchableWithoutFeedback>
             </Modal>
         </View>
     )
@@ -152,4 +249,19 @@ const RichTextEditor = () => {
 
 export default RichTextEditor
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+    modalContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'rgba(0,0,0,0.4)', // dim background
+    },
+    modalContent: {
+        height: '85%',
+        width: '90%',
+        backgroundColor: '#fff',
+        borderRadius: 16,
+        overflow: 'hidden',
+        padding: 16,
+    },
+})
