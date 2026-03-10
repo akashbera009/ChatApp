@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import {
-  TouchableOpacity,
-  Text,
   StyleSheet,
   View,
 } from 'react-native';
-import ControlCenterBottomSheet from './ControlCenterBottomSheet';
-import { Portal } from '@gorhom/portal'
-import CounterScreen from './Counter';
+import KeyboardPlayground from './KeyboardPlayground';
+import PaperComponent from './PaperComponent';
+
+// android/app/src/main/java/com/yourapp/KeyboardManagerModule.java
+// android/app/src/main/java/com/yourapp/KeyboardManagerPackage.java
 
 const ControlCenter: React.FC = () => {
   const handleClose = () => {
@@ -20,18 +20,19 @@ const ControlCenter: React.FC = () => {
   const [isSheetOpen, setIsSheetOpen] = useState(false)
   return (
     <View style={styles.wrapper}>
-
-      <CounterScreen/>
-      <TouchableOpacity style={styles.button} onPress={handelOpen}>
-        <Text style={styles.text}>Open Control Center</Text>
-      </TouchableOpacity>
-
-      <Portal hostName='safe'>
-        {isSheetOpen &&
-          <ControlCenterBottomSheet onClose={handleClose} />
-        }
-      </Portal>
+      <PaperComponent/>
+      <KeyboardPlayground />
     </View>
+
+    //   <TouchableOpacity style={styles.button} onPress={handelOpen}>
+    //     <Text style={styles.text}>Open Control Center</Text>
+    //   </TouchableOpacity>
+
+    //   <Portal hostName='safe'>
+    //     {isSheetOpen &&
+    //       <ControlCenterBottomSheet onClose={handleClose} />
+    //     }
+    //   </Portal>
   );
 };
 

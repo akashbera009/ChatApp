@@ -3,11 +3,7 @@ import {
   TouchableOpacity,
   Text,
   StyleSheet,
-  View,
-  Image,
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
+  View, 
   ImageBackground,
 } from "react-native";
 import { RootStackParamList } from "../../utils/types";
@@ -16,16 +12,11 @@ import {
   getAuth, onAuthStateChanged, signInAnonymously,
   createUserWithEmailAndPassword, signInWithEmailAndPassword,
   FirebaseAuthTypes
-} from '@react-native-firebase/auth';
-import EmailPasswordInput from "./EmailPasswordInput";
-import { GoogleSiginComponent } from "./GoogleSiginComponent";
+} from '@react-native-firebase/auth';  
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { Portal } from "@gorhom/portal";
 import LoginBottomSheet from "./LoginBottomSheet";
-import BottomSheet from "@gorhom/bottom-sheet";
-import Index from "../analyticsExp/Index";
-import AppleLoginButton from "./AppleLoginButton";
-import FacebookSigninButton from "./FacebookSigninButton";
+import BottomSheet from "@gorhom/bottom-sheet"; 
 import AuthStatus from "./AuthStatus";
 import LoginMethodsBottomSheet from "./LoginMethodsBottomSheet";
 type AuthScreenProps = {

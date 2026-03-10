@@ -12,7 +12,7 @@ import {
     isLiquidGlassSupported,
 } from '@callstack/liquid-glass';
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { createAnimatedComponent, useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from "react-native-reanimated";
+import Animated, { createAnimatedComponent, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from "react-native-reanimated";
 
 
 type AuthStatusScreenProps = {
@@ -33,8 +33,23 @@ export default function AuthStatus({ user, singOutFunction }: AuthStatusScreenPr
         })
         .onEnd(() => {
             position.value = {
-                x: withDelay(300, withSpring(0)),
-                y: withDelay(300, withTiming(0))
+                x: withDelay(300,
+                    withSequence(
+                        withSpring(0, {
+                            stiffness: 150,
+                            damping: 12,
+                            mass: 1.2
+                        }),
+                    )),
+                y: withDelay(300,
+                    withSequence(
+                        withSpring(0, {
+                            stiffness: 150,
+                            damping: 12,
+                            mass: 1.2
+                        })
+                    ),
+                )
             }
         })
 
@@ -74,7 +89,7 @@ export default function AuthStatus({ user, singOutFunction }: AuthStatusScreenPr
                     <View
                         onLayout={(e) => {
                             const h1 = e?.nativeEvent?.layout?.height
-                            if(h1)setLayoutHeight(h1)
+                            if (h1) setLayoutHeight(h1)
                         }}
                         style={{ height: layoutHeight || 100 }}
                     >
@@ -83,7 +98,7 @@ export default function AuthStatus({ user, singOutFunction }: AuthStatusScreenPr
                         <Text style={styles.currentUserText}>with uid : {user?.uid || '"No uid"'}</Text>
                     </View>
 
-                    <View style={{ position: 'absolute', bottom: 10, left: 0,width : '100%' }}>
+                    <View style={{ position: 'absolute', bottom: 10, left: 0, width: '90%' }}>
                         <TouchableOpacity style={[
                             {
                                 justifyContent: 'center', alignItems: 'center', flexDirection: 'row',
