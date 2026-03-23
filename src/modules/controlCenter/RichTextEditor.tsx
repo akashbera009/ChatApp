@@ -26,23 +26,23 @@ const RichTextEditor = () => {
     const initialCSSText = { initialCSSText: `${FontFamilyStylesheet}`, contentCSSText: `font-family: ${fontFamily}` }
     const previewHTML = `
         <html>
-        <head>
-        <meta name="viewport" content="width=device-width, initial-scale=2, maximum-scale=1, user-scalable=no">
-        <style>
-        body{
-        margin:0;
-        padding:0;
-        font-family:${fontFamily};
-        }
-        img{
-        max-width:100%;
-        height:auto;
-        }
-        </style>
-        </head>
-        <body>
-        ${textContent}
-        </body>
+            <head>
+                <meta name="viewport" content="width=device-width, initial-scale=2, maximum-scale=1, user-scalable=no">
+                    <style>
+                        body{
+                            margin:0;
+                            padding:0;
+                            font-family:${fontFamily};
+                        }
+                        img{
+                            max-width:100%;
+                            height:auto;
+                        }
+                </style>
+            </head>
+            <body>
+            ${textContent}
+            </body>
         </html>
         `;
     useEffect(() => {

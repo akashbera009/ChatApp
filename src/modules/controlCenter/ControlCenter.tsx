@@ -22,6 +22,7 @@ const ControlCenter: React.FC = () => {
     <View style={styles.wrapper}>
       <PaperComponent/>
       <KeyboardPlayground />
+      
     </View>
 
     //   <TouchableOpacity style={styles.button} onPress={handelOpen}>

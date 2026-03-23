@@ -6,6 +6,7 @@ export type RootStackParamList = {
   TextEditor: undefined
   // ProductDetails: { product: ProductType };
   ProductDetails: { productId: string };
+  SagaExample:undefined
 };
 
 export type ProductType = {

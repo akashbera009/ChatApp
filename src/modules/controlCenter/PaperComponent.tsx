@@ -15,6 +15,11 @@ const PaperComponent = () => {
             }}>
                 Text Editor
             </Button>
+            <Button onPress={() => {
+                navigation.navigate('SagaExample')
+            }}>
+                SagaExample
+            </Button>
         </View>
     )
 }

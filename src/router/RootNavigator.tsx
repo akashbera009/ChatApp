@@ -8,6 +8,7 @@ import ProductDetails from '../modules/products/DetailsPage';
 import GoogleLoginButton from '../modules/auth/Auth';
 import Chats from '../modules/chats/Chats';
 import RichTextEditor from '../modules/controlCenter/RichTextEditor';
+import SagaExample from '../modules/controlCenter/sagaExample/SagaExample';
 export const RootNavigator = () => {
     const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -20,6 +21,7 @@ export const RootNavigator = () => {
                 <Stack.Screen name="Login" component={GoogleLoginButton} />
                 <Stack.Screen name="Chats" component={Chats} />
                 <Stack.Screen name="TextEditor" component={RichTextEditor} />
+                <Stack.Screen name="SagaExample" component={SagaExample} />
             </Stack.Navigator>
         </NavigationContainer>
     );

@@ -1,9 +1,13 @@
-import createSagaMiddleware from '@redux-saga/core';
-import { configureStore } from '@reduxjs/toolkit';
-import rootReducers from './root-reducer';
-import rootSaga from './root-saga';
 
+import { configureStore } from '@reduxjs/toolkit';
+import createSagaMiddleware from 'redux-saga'
+import Saga from './sagas/Saga';
+import { userReducer } from './sagas/slice';
 const sagaMiddleware = createSagaMiddleware();
+
+const rootReducers = {
+  users: userReducer,
+};
 
 const store = configureStore({
   reducer: rootReducers,
@@ -11,6 +15,6 @@ const store = configureStore({
     getDefaultMiddleware().concat(sagaMiddleware),
 });
 
-sagaMiddleware.run(rootSaga);
+sagaMiddleware.run(Saga);
 
 export default store;
