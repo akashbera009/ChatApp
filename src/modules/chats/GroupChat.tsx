@@ -147,7 +147,7 @@ const GroupChat = () => {
             const parsed = JSON.parse(event.data);
 
             if (parsed.type === "receive_message") {
-                // dispatch({ type: MESSAGE_PREPEND, payload: parsed.data });
+                dispatch({ type: MESSAGE_PREPEND, payload: parsed.data });
             }
         };
 
@@ -290,11 +290,11 @@ const GroupChat = () => {
                     data={messages}
                     keyExtractor={(item) => item?.senderId + item.id}
                     renderItem={renderItem}
-                    // contentContainerStyle={{ padding: 10, paddingTop: vh(60) }}
+                    contentContainerStyle={{ padding: 10 }}
                     windowSize={15}
                     initialNumToRender={10}
                     maxToRenderPerBatch={10}
-                    onEndReachedThreshold={.4}
+                    onEndReachedThreshold={.5}
                     onMomentumScrollBegin={() => {
                         onEndReachedCalledDuringMomentum.current = false;
                     }}
