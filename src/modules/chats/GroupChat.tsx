@@ -11,12 +11,18 @@ import {
     ActivityIndicator,
     Image
 } from 'react-native';
-import { serverLink, socketLink } from '../../utils/common';
+import { socketLink } from '../../utils/common';
 import { getOrCreateUser } from '../../utils/user';
 import Images from '../../utils/localImage';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { user } from '../../utils/types';
-interface Message {
+import { useDispatch } from 'react-redux';
+import { getMessages } from '../../store/sagas/actions';
+import { useAppSelector } from '../../store';
+import { MESSAGE_PREPEND } from '../../store/sagas/constants';
+import { vh } from '../../utils/dimensions';
+import { MessageItem } from './MessageItem';
+export interface Message {
     id: string;
     text: string;
     senderId: string;
@@ -25,16 +31,13 @@ interface Message {
 }
 const GroupChat = () => {
     const [currentUser, setCurrentUser] = useState<user | null>(null);
-    const [loading, setLoading] = useState(false)
-    const { top, bottom } = useSafeAreaInsets()
-    const [messages, setMessages] = useState<Message[]>([])
+    const { top } = useSafeAreaInsets()
     const [input, setInput] = useState('');
 
     //pagination related 
-    const [isDataFetching, setIsDataFetching] = useState(false)
-    // const [pageNo, setPageNo] = useState(1)
+    // const [isDataFetching, setIsDataFetching] = useState(false)
     const pageNo = useRef<number>(1)
-    const [limit] = useState(20)
+    const [limit] = useState(10)
 
     const [isConnClose, setIsConnClose] = useState(true)
     const [errorMessage, setErrorMessage] = useState('')
@@ -45,25 +48,24 @@ const GroupChat = () => {
     const onEndReachedCalledDuringMomentum = useRef(true);
 
     const listRef = useRef<FlatList>(null)
+    const dispatch = useDispatch()
+    const { messages, initialLoading: loading, paginationLoading: isDataFetching } = useAppSelector(s => s.messages)
+
+    console.log('component level messages are', messages);
+
     // API based initial message fetch 
     const fetchMessages = useCallback(async (page = 1) => {
         console.log('the page no for which we are fetching is ', pageNo?.current, '\nand the previous page no is ', lastPageFetched?.current);
         if (!currentUser?.userId || isDataFetching) return;
         if (!currentUser?.userId) return
         try {
-            setLoading(true)
-            setIsDataFetching(true)
+            // setIsDataFetching(true)
             if (page === 1 || page !== lastPageFetched?.current) {
-                const response = await fetch(`${serverLink}/messages?page=${page}&limit=${limit}`);
-                const data = await response.json();
+
+                await dispatch(getMessages({ page, limit }))
+
                 lastPageFetched.current = page
 
-                console.log('new  data ', data);
-                console.log('previousDate wich was in state ', messages);
-                const mergedData = [...messages, ...data.messages]
-                console.log('merged data ', mergedData);
-
-                setMessages(prev => [...prev, ...data.messages]);
                 console.log('lets scroll to index ', lastPageFetched?.current * limit - 1);
             } else {
                 console.log('same page fetched . no merge');
@@ -73,11 +75,11 @@ const GroupChat = () => {
             console.log("Error fetching messages:", error);
             setErrorMessage('Network error')
         } finally {
-            setLoading(false)
-            setIsDataFetching(false)
+            // setLoading(false)
+            // setIsDataFetching(false)
             setErrorMessage('')
         }
-    }, [currentUser?.userId, messages])
+    }, [currentUser?.userId, isDataFetching])
 
     // initial message load
     useEffect(() => {
@@ -85,14 +87,14 @@ const GroupChat = () => {
 
         const loadMessages = async () => {
             try {
-                setLoading(true);
+                // setLoading(true);
                 await fetchMessages();
                 setErrorMessage('')
             } catch (error) {
                 console.log("Error loading messages:", error);
                 setErrorMessage('Error loading message')
             } finally {
-                setLoading(false);
+                // setLoading(false);
             }
         };
 
@@ -113,7 +115,7 @@ const GroupChat = () => {
     useEffect(() => {
         const init = async () => {
             try {
-                setLoading(true);
+                // setLoading(true);
                 const user: user = await getOrCreateUser();
                 console.log('current user', user);
                 if (user?.fcmToken !== null)
@@ -123,7 +125,7 @@ const GroupChat = () => {
                 console.log("Error initializing user:", error);
                 setErrorMessage('user fetching error')
             } finally {
-                setLoading(false);
+                // setLoading(false);
             }
         };
 
@@ -145,8 +147,7 @@ const GroupChat = () => {
             const parsed = JSON.parse(event.data);
 
             if (parsed.type === "receive_message") {
-                setMessages(prev => [parsed.data, ...prev]);
-
+                // dispatch({ type: MESSAGE_PREPEND, payload: parsed.data });
             }
         };
 
@@ -250,29 +251,11 @@ const GroupChat = () => {
     };
 
 
-    const renderItem = ({ item }: { item: Message }) => {
-        const isMe = item.senderId === currentUser?.userId;
-        const rawTime = `${new Date(item.createdAt).toLocaleTimeString()}`
-        let formattedTime = rawTime.split(/[: ]+/);
-        let finalTime = formattedTime[0] + ':' + formattedTime[1] + ' ' + formattedTime.at(-1)?.substring(2, 5)
-
+    const renderItem = useCallback(({ item }: { item: Message }) => {
         return (
-            <View
-                style={[
-                    styles.messageContainer,
-                    isMe ? styles.myMessage : styles.otherMessage,
-                ]}
-            >
-                {isMe ?
-                    <Text style={styles.user}>Me</Text>
-                    :
-                    <Text style={styles.user}>{item.senderName}</Text>
-                }
-                <Text style={styles.text}>{item.text}</Text>
-                <Text style={styles.time}>{finalTime}</Text>
-            </View>
-        );
-    };
+            <MessageItem item={item} currentUserId={currentUser?.userId ?? ''} />
+        )
+    }, [currentUser?.userId])
 
     return (
         <KeyboardAvoidingView
@@ -297,20 +280,26 @@ const GroupChat = () => {
             }
             {!currentUser?.userId && <Text>userId not found</Text>}
             {loading ?
-                <ActivityIndicator size="large" />
+                <View style={{ flexGrow: 1 }}>
+                    <ActivityIndicator size="large" />
+                </View>
                 :
                 <FlatList
                     inverted
                     ref={listRef}
                     data={messages}
-                    keyExtractor={(item) => item.id}
+                    keyExtractor={(item) => item?.senderId + item.id}
                     renderItem={renderItem}
-                    contentContainerStyle={{ padding: 10 }}
-                    onEndReachedThreshold={.1}
+                    // contentContainerStyle={{ padding: 10, paddingTop: vh(60) }}
+                    windowSize={15}
+                    initialNumToRender={10}
+                    maxToRenderPerBatch={10}
+                    onEndReachedThreshold={.4}
                     onMomentumScrollBegin={() => {
                         onEndReachedCalledDuringMomentum.current = false;
                     }}
                     onEndReached={() => {
+                        console.log('end reached ');
                         if (!onEndReachedCalledDuringMomentum?.current && !isDataFetching) {
                             fetchNewMessageAndMerge();
                             onEndReachedCalledDuringMomentum.current = true;
@@ -322,11 +311,13 @@ const GroupChat = () => {
                         </View>
                     )}
                     ListFooterComponent={() => (
-                        <>{isDataFetching &&
-                            <ActivityIndicator size='large' />
-                        }
-                        </>
-                    )}
+                        isDataFetching && (
+                            <View style={{ paddingVertical: 16 }}>
+                                <ActivityIndicator size='large' />
+                            </View>
+                        )
+                    )
+                    }
                     maintainVisibleContentPosition={{ minIndexForVisible: 1, autoscrollToTopThreshold: 10, }}
                 />
             }

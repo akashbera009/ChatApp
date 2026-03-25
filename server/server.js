@@ -195,13 +195,14 @@ app.get("/messages", (req, res) => {
     Math.max(startIndex, 0),
     Math.max(endIndex, 0)
   );
-
-  res.json({
-    currentPage: page,
-    totalPages,
-    totalMessages,
-    messages: paginatedMessages.reverse(), // newest first (optional)
-  });
+  setTimeout(() => {
+    res.json({
+      currentPage: page,
+      totalPages,
+      totalMessages,
+      messages: paginatedMessages.reverse(), // newest first (optional)
+    });
+  }, 4000);
 });
 
 // all chats at once 

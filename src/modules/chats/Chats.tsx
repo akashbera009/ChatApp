@@ -54,8 +54,8 @@ const Chats = ({ navigation }: { navigation: any }) => {
   }
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ flexDirection: 'row' }}>
-        <TouchableOpacity onPress={() => scheduleGroupMessage(500)}
+     {/* <View style={{ flexDirection: 'row' }}>
+         <TouchableOpacity onPress={() => scheduleGroupMessage(500)}
           style={[{ height: 44, backgroundColor: '#eaab1a' }, styles.buttonStyle]}>
           <Text style={{ color: '#ffffff', fontSize: 14, marginVertical: 'auto', fontWeight: 900  , textAlign : 'center'}}
           >Quick notification
@@ -71,9 +71,11 @@ const Chats = ({ navigation }: { navigation: any }) => {
           >Schedule notificaiton
           </Text>
         </TouchableOpacity>
-      </View>
+      </View> */}
 
-      <GroupChat />
+      {/* <View style={{ flex: 1 , backgroundColor : '#f1d9d9' }}> */}
+        <GroupChat />
+      {/* </View> */}
 
     </View>
   );
