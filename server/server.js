@@ -202,7 +202,7 @@ app.get("/messages", (req, res) => {
       totalMessages,
       messages: paginatedMessages.reverse(), // newest first (optional)
     });
-  }, 4000);
+  }, 1000);
 });
 
 // all chats at once 
